@@ -575,5 +575,56 @@
         "url": "https://github.com/donet-org-cn/SimdFace#readme"
       }
     ]
+  },
+  "SimdKafka": {
+    "eyebrow": "Connect messages and services in .NET",
+    "description": "A C#/.NET 10 Kafka-compatible broker. Version 1.0.0 supports durable logs, consumer groups, Raft clustering, Kafka clients and CLI tools.",
+    "tags": [
+      "Kafka protocol",
+      "Messaging",
+      "Raft",
+      ".NET 10"
+    ],
+    "features": [
+      "Native Kafka TCP protocol for producing, consuming, topics and consumer groups",
+      "Durable logs and Raft replication, with cluster transactions, offsets and read_committed",
+      "TLS / SASL / ACL, compression and linux/amd64 / linux/arm64 Docker images"
+    ],
+    "note": "Single-node and cluster protocol capabilities differ. Check API versions, groups, transactions and acknowledgement semantics before migration. Full ISR, general log retention and compaction remain on the roadmap. Cross-host deployments need reachable advertised addresses, authentication settings and persistent volumes as documented.",
+    "overview": "SimdKafka implements the Kafka binary TCP protocol in C# and .NET 10, managing message logs, metadata and offsets in single-node or Raft-cluster deployments. Kafka clients produce and consume messages, and CLI tools manage topics, partitions and groups. Version 1.0.0 offers multi-architecture Docker images, persistence and recovery, compression, security settings and mode-specific cluster transactions and replica reassignment. The repository documents interoperability with Java, Confluent.Kafka and kafka-go alongside capability and performance reports.",
+    "scenarios": [
+      "Deploy messaging in a .NET environment with supported Kafka clients and administration tools",
+      "Validate topics, production, consumption and restart recovery on a single node",
+      "Evaluate Raft replication, consumer groups, transactions and security settings"
+    ],
+    "requirements": [
+      "Docker or a .NET 10 SDK for source builds",
+      "Compatible client API versions and reachable advertised addresses for cross-host access",
+      "Persistent data directories or named volumes, with TLS, SASL and ACL configured for external access"
+    ],
+    "steps": [
+      "Use dotnetorgcn/simdkafka:1.0.0 with listeners, advertised addresses and data volumes configured using the README.",
+      "For source builds, clone the repository, build SimdKafka.slnx in Release and run src/SimdKafka with a data directory.",
+      "After SimdKafka listening appears, create a topic with Kafka CLI and send and receive messages.",
+      "Validate restart recovery, then configure Raft nodes and check the protocol and transaction semantics required by your application."
+    ],
+    "resources": [
+      {
+        "title": "Version 1.0.0 release",
+        "url": "https://github.com/donet-org-cn/SimdKafka/releases/tag/v1.0.0"
+      },
+      {
+        "title": "Kafka protocol and capability compatibility",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/KAFKA_COMPATIBILITY.md"
+      },
+      {
+        "title": "Docker deployment and options",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/DOCKER.md"
+      },
+      {
+        "title": "Configuration, security and advertised addresses",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/CONFIGURATION.md"
+      }
+    ]
   }
 }

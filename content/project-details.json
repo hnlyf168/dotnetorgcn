@@ -362,5 +362,42 @@
         "url": "https://github.com/donet-org-cn/SimdFace#readme"
       }
     ]
+  },
+  "SimdKafka": {
+    "overview": "SimdKafka 使用 C# 和 .NET 10 实现 Kafka 二进制 TCP 协议，自主管理消息日志、元数据和 offset，可单节点运行或组成 Raft 集群。应用通过 Kafka 客户端生产和消费，CLI 管理 Topic、分区与消费组。1.0.0 提供 Docker 多架构镜像、持久化恢复、压缩、安全配置以及按模式划分的集群事务和副本迁移能力。仓库包含 Java、Confluent.Kafka 和 kafka-go 的互操作记录，以及功能与性能验证文档。",
+    "scenarios": [
+      "在 .NET 环境部署消息服务，连接受支持的 Kafka 客户端与管理工具",
+      "用单节点 Broker 验证 Topic、生产消费和重启后消息恢复",
+      "评估 Raft 集群复制、消费组、事务及安全配置"
+    ],
+    "requirements": [
+      "Docker，或用于源码构建的 .NET 10 SDK",
+      "客户端与 Broker 使用兼容的 API 版本，跨主机需配置可达的 advertised 地址",
+      "配置持久化数据目录或命名卷，外部接入按需求启用 TLS、SASL 与 ACL"
+    ],
+    "steps": [
+      "通过 Docker 镜像 dotnetorgcn/simdkafka:1.0.0 按 README 配置监听地址、advertised 地址与数据卷。",
+      "源码方式克隆后执行 dotnet build SimdKafka.slnx -c Release，再运行 src/SimdKafka 并指定数据目录。",
+      "看到 SimdKafka listening 后，用 Kafka CLI 创建 Topic，通过 producer 和 consumer 读写消息。",
+      "验证重启恢复，再按集群文档配置 Raft 节点，核对业务实际使用的协议和事务语义。"
+    ],
+    "resources": [
+      {
+        "title": "1.0.0 正式发布",
+        "url": "https://github.com/donet-org-cn/SimdKafka/releases/tag/v1.0.0"
+      },
+      {
+        "title": "Kafka 协议与功能兼容清单",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/KAFKA_COMPATIBILITY.md"
+      },
+      {
+        "title": "Docker 部署与参数",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/DOCKER.md"
+      },
+      {
+        "title": "配置、安全与访问地址",
+        "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/CONFIGURATION.md"
+      }
+    ]
   }
 }

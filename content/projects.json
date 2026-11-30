@@ -221,6 +221,34 @@
       "maintainer": "sdcb"
     },
     {
+      "name": "SimdKafka",
+      "title": "SimdKafka",
+      "slug": "simdkafka",
+      "owner": "donet-org-cn",
+      "repositoryId": 1469693588,
+      "maintainer": "hnlyf168",
+      "category": "connect",
+      "icon": "network",
+      "eyebrow": "在 .NET 中连接消息与服务",
+      "description": "C#/.NET 10 Kafka 兼容消息 Broker，1.0.0 支持持久化日志、消费组、Raft 集群与 Kafka 客户端和 CLI 接入。",
+      "tags": [
+        "Kafka 协议",
+        "消息队列",
+        "Raft",
+        ".NET 10"
+      ],
+      "features": [
+        "原生 Kafka TCP 协议，支持生产、消费、Topic 与消费组管理",
+        "持久化日志与 Raft 复制，集群事务、消费 offset 和 read_committed",
+        "TLS / SASL / ACL、压缩与 linux/amd64 / linux/arm64 Docker 镜像"
+      ],
+      "note": "单节点与集群的协议能力不同，迁移前按兼容清单核对 API 版本、消费组、事务与确认语义。完整 ISR、通用日志保留与压实仍在待实现列表。跨主机部署需配置客户端可达的 advertised 地址，并按文档设置认证与持久化卷。",
+      "command": "git clone https://github.com/donet-org-cn/SimdKafka.git",
+      "stars": 19,
+      "fork": false,
+      "nugetPackages": []
+    },
+    {
       "name": "Serein",
       "title": "Serein",
       "category": "connect",

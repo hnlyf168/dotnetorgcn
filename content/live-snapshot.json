@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T05:38:59.569Z",
+  "generatedAt": "2026-11-30T07:20:42.295Z",
   "projects": {
     "funasrnet": {
       "slug": "funasrnet",
@@ -1287,6 +1287,26 @@
       },
       "source": "snapshot",
       "updatedAt": "2026-11-30T05:38:59.569Z"
+    },
+    "simdkafka": {
+      "slug": "simdkafka",
+      "name": "SimdKafka",
+      "owner": "donet-org-cn",
+      "repository": "https://github.com/donet-org-cn/SimdKafka",
+      "stars": 19,
+      "forks": 1,
+      "issues": 0,
+      "pushedAt": "2026-11-24T06:58:58Z",
+      "license": null,
+      "packages": [],
+      "stargazers": {
+        "users": [],
+        "available": false,
+        "hasMore": false,
+        "page": 1
+      },
+      "source": "snapshot",
+      "updatedAt": "2026-11-30T07:20:42.295Z"
     }
   },
   "members": [
