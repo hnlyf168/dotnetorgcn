@@ -80,31 +80,30 @@
     ]
   },
   "SimdSkia": {
-    "overview": "SimdSkia 0.1.12 合并 macOS Metal 窗口呈现、CJK 和 TTC 字体修复，以及 CPU 阴影和路径光栅化优化。Windows 优先使用 Direct2D，Linux 优先使用 Vulkan，macOS 通过 Avalonia 原生宿主的 CAMetalLayer 呈现并支持 GPU 图层、模糊和投影。中文回退按区域选择 SC / TC 字体，保留显式字体优先级。CPU 投影对 alpha 通道做高斯卷积，路径光栅化复用临时列表。项目继续提供 SKCanvas 图片生成、PDF 页面渲染、Android CPU / SIMD 和桌面 NativeAOT。",
+    "overview": "SimdSkia 0.1.13 为 Avalonia 12.2.0 和 Fluent2 提供桌面支持，构建时按应用解析版本选择 12.1.x 或 12.2 渲染适配器及平台宿主。系统字体按码点选择候选面并按需加载，彩色 Emoji 支持 sbix、COLRv0/CPAL 和 CBDT/CBLC。CPU 复用符合条件的投影模糊结果及路径暂存区，Vulkan / Metal 增加径向、扫掠渐变和图像平铺，Direct2D 原生执行受支持的径向渐变。编解码依赖更新为 SimdCodecs 2.1.0。",
     "scenarios": [
       "在服务端或控制台用 SKCanvas 绘图并生成 PNG",
       "为 Avalonia 桌面应用评估 CPU、Direct2D 与 Vulkan 后端",
       "为 Avalonia Android 应用接入 CPU / SIMD 渲染，或将 PDF 页面转成图片"
     ],
     "requirements": [
-      ".NET 10，直接引用的 SimdSkia.* 包统一为 0.1.12",
-      "桌面 Avalonia 12.1.0+，Android 12.1.5+，按文档核对宿主与接口兼容",
-      "中文选用含所需字形的静态 TrueType glyf 字体，GPU 需要对应系统驱动"
+      ".NET 10，直接引用的 SimdSkia.* 包统一使用 0.1.13",
+      "Avalonia 包使用同一版本，按兼容文档选择桌面 12.1.x / 12.2 及 Android 版本",
+      "按实际字体格式、文字整形与设备驱动评估 Emoji、字体回退及 GPU 呈现"
     ],
     "steps": [
-      "按用途安装 SimdSkia、SimdSkia.Avalonia.Desktop 或 Android 包 0.1.12。",
-      "桌面配置 UseSimdSkiaDesktop()，Android 配置 UseSimdSkiaAndroid()，统一 Avalonia 包版本。",
-      "为中文配置受支持字体，核对实际页面的回退、缩放和 DPI 表现。",
-      "需要显式 CPU 时使用 options.UseCpu()，结合发布说明验证画质、分配和内存。"
+      "安装 SimdSkia.Avalonia.Desktop 0.1.13 或所需绘图、Android、PDF 包。",
+      "配置 UseSimdSkiaDesktop() 或对应平台入口，构建时检查输出选择的适配器和宿主。",
+      "用实际页面验证 Fluent2、字体、彩色 Emoji、DPI 与渐变效果，macOS 需要时选择 UseCpu()。"
     ],
     "resources": [
       {
-        "title": "0.1.12 发布说明、字体修复与实测",
-        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.12"
+        "title": "0.1.13 发布说明与验证记录",
+        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.13"
       },
       {
-        "title": "macOS Metal 接入与验证",
-        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.12/docs/MACOS-METAL-2026-11-20.md"
+        "title": "Avalonia 版本与宿主选择",
+        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.13/docs/AVALONIA-VERSION-COMPATIBILITY.md"
       }
     ]
   },
@@ -181,20 +180,32 @@
     ]
   },
   "SimdPaddleOCR": {
-    "overview": "SimdPaddleOCR 实现纯 C# PP-OCRv6 文字检测、方向分类和识别。当前主分支将 SimdOnnx 以 git submodule 源码形式编译进库，引擎类型全部 internal。新增 PaddleOcrDocumentOrientationClassifier 作为独立整页方向分类入口，在 OCR 前识别 90° / 180° / 270° 页面旋转，并修正融合 CTC 路径 RecognitionScore 的 softmax 概率计算。核心接收 BGR24、RGB24、BGRA32、RGBA32 像素内存，仓库提供 SimdCodecs 2.0 解码示例，正式核心包仍为 2.0.0。",
+    "overview": "SimdPaddleOCR 2.2.0 提供纯 C# PP-OCRv6 检测、方向分类和识别，内嵌 SimdOnnx 源码引擎。small / medium 的检测框外扩系数默认调整到 1.6，tiny 保持 1.4。Metal 路径使用并行归约、批量命令提交和共享 arena，改善 2.1 的性能与峰值内存回退。新增可选 SpaceGapRatio 补空格与 MinSideLength 小图检测前放大。项目同时提供独立页面方向分类、SimdCodecs 解码示例和 BGR24 / RGB24 / BGRA32 / RGBA32 输入。",
     "scenarios": [
       "在 .NET 应用中提取图片与文档文字",
       "研究托管 ONNX 与 SIMD 推理实现",
       "比较像素布局和图像解码库的集成"
     ],
     "requirements": [
-      "按上游文档准备 .NET、模型和图片解码方式",
-      "核对像素格式、模型与 GPU 后端支持范围"
+      "按目标框架准备运行环境，GPU 使用 .NET 10 与兼容 Vulkan / Metal 驱动",
+      "核心包使用 2.2.0，tiny 用户同步选择 ChineseV6Tiny 1.0.1，按模型文档准备权重",
+      "升级时检查模型感知检测框默认值，并用业务语料评估可选补空格和放大参数"
     ],
     "steps": [
-      "安装 Sdcb.SimdPaddleOCR 与匹配的识别模型，源码构建时同步 git submodule。",
-      "按当前版本文档解码图片并准备像素内存，保持缓冲区在识别期间有效。",
-      "需要整页转正时，按文档使用 DocumentOrientation 模型和独立方向分类器，再进入 OCR。"
+      "安装 Sdcb.SimdPaddleOCR 2.2.0 和匹配模型，tiny 模型包使用 1.0.1。",
+      "准备像素内存，识别期间保持源缓冲区有效，需要整页转正时先调用文档方向分类器。",
+      "按场景选择 SpaceGapRatio 和 MinSideLength，需保持旧检测框时显式设置 UnclipRatio = 1.4f。",
+      "按各平台报告核对吞吐、内存与精度，评估同一数据集和计分口径下的结果。"
+    ],
+    "resources": [
+      {
+        "title": "2.2.0 更新与默认行为说明",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v2.2.0"
+      },
+      {
+        "title": "各平台性能、内存与计分口径",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/v2.2.0/docs/perf.md"
+      }
     ]
   },
   "PaddleSharp": {
@@ -287,34 +298,35 @@
     ]
   },
   "SimdCodecs": {
-    "overview": "SimdCodecs 是 sdcb 维护的 .NET 10 纯托管图像编解码库。2.0.0 正式版以 ImageCodecs 统一解码和编码入口，可指定像素布局、区域、缩放与 EXIF 方向校正，并通过 PixelBuffer 管理像素及元数据。它覆盖 JPEG、PNG、WebP、TIFF、GIF、BMP、ICO、QOI、Netpbm 等格式，提供 JPEG 2000 / JBIG2 解码和可选 HEIF / HEIC 扩展，支持多帧读取、16 位样本、SIMD 与 NativeAOT。 当前主分支还针对 WebAssembly 使用 PackedSimd.Swizzle 优化 PNG、BMP 与像素格式转换的字节重排。",
+    "overview": "SimdCodecs 2.1.0 在 ImageCodecs 统一 API 上增加流式输入输出，可处理 HTTP 请求体、管道和不可回退流。OpenRowReader / OpenRowReaderAsync 以行带提供像素，编码会话支持 WriteRowsAsync 和 CommitAsync。ImageDecoder.Open(Stream) 先读头信息，seekable TIFF 按偏移读取，部分 BMP 可逐带读取。渐进 JPEG、交错 / 动画 PNG、方向变换等场景按选项使用缓冲回退，可通过 IsStreaming 判断。版本还优化 browser-wasm 字节重排并修复带 NUL 填充 XMP 的增益图读取。",
     "scenarios": [
       "为 .NET 服务构建图像读取、格式转换与缩略图处理流程",
       "向 OCR、计算机视觉或桌面渲染提供 RGB / BGRA / 灰度像素缓冲区",
       "在 NativeAOT 或 WebAssembly 场景评估纯托管图像解码"
     ],
     "requirements": [
-      ".NET 10 环境，使用 2.0.0 文档和 PixelFormat API",
-      "按格式核对编码、解码、位深及动画支持，SIMD 按硬件选择并提供标量回退",
-      "HEIF / HEIC 需安装 Sdcb.SimdCodecs.Heif 并通过 ImageCodecs.Register 注册"
+      ".NET 10，使用 2.1.0 文档与各格式包支持清单",
+      "关注有界内存时检查 IsStreaming，并让调用方按行带消费和生成图像",
+      "PNG 动画编码会话显式设置 Animation = true，TIFF 的部分布局要求可寻址输入流"
     ],
     "steps": [
-      "安装 Sdcb.SimdCodecs 2.0.0，从 ImageCodecs.TryReadInfo 检查文件信息开始。",
-      "使用 ImageCodecs.Decode(data, PixelFormat.Rgba32, options) 获取 PixelBuffer，并用 using 管理生命周期。",
-      "自有缓冲区使用 TryDecodeInto，编码时传递像素格式、stride 与元数据，1.x 用户按迁移表更新入口。"
+      "安装 Sdcb.SimdCodecs 2.1.0，普通图像可继续使用 ImageCodecs.Decode。",
+      "流式输入使用 OpenRowReaderAsync(requestBody, PixelFormat.Rgb24) 并分带读取。",
+      "通过 CreateEncoder 创建会话，AddFrame 后按行调用 WriteRowsAsync，最后 CommitAsync。",
+      "检查 IsStreaming、取消与输入截断处理，按需求选择缓冲回退或动画编码选项。"
     ],
     "resources": [
       {
-        "title": "作者介绍：SimdCodecs 开源与实现思路",
+        "title": "2.1.0 流式 API、兼容变化与内存实测",
+        "url": "https://github.com/sdcb/SimdCodecs/releases/tag/v2.1.0"
+      },
+      {
+        "title": "格式支持与已知边界",
+        "url": "https://github.com/sdcb/SimdCodecs/blob/v2.1.0/docs/known-gaps.md"
+      },
+      {
+        "title": "作者的项目介绍",
         "url": "https://www.cnblogs.com/sdcb/p/23486182/20261029-simdcodecs-intro"
-      },
-      {
-        "title": "2.0.0 文档与使用示例",
-        "url": "https://github.com/sdcb/SimdCodecs/tree/v2.0.0"
-      },
-      {
-        "title": "2.0.0 发布说明与格式边界",
-        "url": "https://github.com/sdcb/SimdCodecs/releases/tag/v2.0.0"
       }
     ]
   },

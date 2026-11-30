@@ -1,6 +1,6 @@
 {
   "owner": "hnlyf168",
-  "syncedAt": "2026-11-22",
+  "syncedAt": "2026-11-30",
   "projects": [
     {
       "name": "FunAsrNet",
@@ -15,7 +15,7 @@
         "SIMD",
         "Vulkan"
       ],
-      "stars": 68,
+      "stars": 74,
       "fork": false,
       "features": [
         "1.0.1 核心与 Vulkan NuGet 包，CPU SIMD / GPU 内核优化",
@@ -48,7 +48,7 @@
         "Vulkan",
         "Metal"
       ],
-      "stars": 38,
+      "stars": 39,
       "fork": false,
       "features": [
         "0.11.6 推理与训练包，复用图片预处理和解码缓冲区",
@@ -92,7 +92,7 @@
       ],
       "note": "核心包要求 .NET 10，模型与许可证随仓库提供。摄像头流程在后端执行模型推理，防翻拍与 Face Mesh 使用 CPU，照片检测和比对可选 Vulkan。手机摄像头接入需 HTTPS 或浏览器允许的安全上下文，阈值和实际识别表现需结合业务样本校准。",
       "command": "dotnet add package SimdFace --version 1.1.0",
-      "stars": 33,
+      "stars": 36,
       "fork": false,
       "nugetPackages": [
         "SimdFace"
@@ -106,24 +106,24 @@
       "category": "ai",
       "icon": "text",
       "eyebrow": "纯 C#，读懂图片中的文字",
-      "description": "纯 C# PP-OCRv6 文字检测与识别，当前源码内嵌 SimdOnnx 引擎，增加独立页面方向分类并修正识别分数的概率计算。",
+      "description": "纯 C# PP-OCRv6 检测与识别，2.2.0 调整模型感知检测框、修复 Metal 性能回退，新增文本补空格与小图放大选项。",
       "tags": [
         "OCR",
         "PP-OCRv6",
         "SIMD"
       ],
       "features": [
-        "PP-OCRv6 检测、方向分类与识别，核心接收交错像素内存",
-        "当前主分支以 submodule 源码内嵌 SimdOnnx，引擎类型为 internal",
-        "独立页面方向分类入口、识别分数修复及 SimdCodecs 图像解码"
+        "2.2.0 按模型设置检测框外扩，small / medium 默认 1.6，tiny 保持 1.4",
+        "Metal 批量提交与内存复用优化，提供 SpaceGapRatio / MinSideLength 可选项",
+        "源码内嵌 SimdOnnx、独立页面方向分类与多种像素内存输入"
       ],
-      "note": "已发布核心包为 2.0.0，源码新增能力按对应提交与模型包文档接入。页面方向分类需要 DocumentOrientation 模型。GPU 路径要求 .NET 10 及兼容驱动，模型和像素缓冲区生命周期按 API 文档管理。",
-      "stars": 554,
+      "note": "2.2.0 改变 small / medium 的 UnclipRatio 默认值，可显式设为 1.4 保持旧框范围。SpaceGapRatio 与 MinSideLength 默认关闭。tiny 模型包更新为 1.0.1，修正 U+3000 字典条目。GPU 需要 .NET 10 与兼容驱动，像素缓冲区按 API 管理。",
+      "stars": 579,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdPaddleOCR"
       ],
-      "command": "dotnet add package Sdcb.SimdPaddleOCR",
+      "command": "dotnet add package Sdcb.SimdPaddleOCR --version 2.2.0",
       "maintainer": "sdcb",
       "featured": true,
       "spotlightKind": "ocr"
@@ -140,7 +140,7 @@
         "SQL",
         "ADO.NET"
       ],
-      "stars": 15,
+      "stars": 16,
       "fork": false,
       "features": [
         "KV / SQL、复合索引、CTE、窗口函数与 C# 用户函数",
@@ -166,21 +166,21 @@
       "category": "infra",
       "icon": "layers",
       "eyebrow": "描绘下一帧",
-      "description": "C# 2D 渲染引擎，0.1.12 加入 macOS Metal 呈现、中文 / TTC 字体修复，优化 CPU 阴影与路径分配，支持 Avalonia 桌面和 Android。",
+      "description": "C# 2D 渲染引擎，0.1.13 支持 Avalonia 12.2 与 Fluent2，新增彩色 Emoji、按码点字体回退及 GPU 渐变和平铺能力。",
       "tags": [
         "2D 渲染",
         "Avalonia",
         "SIMD"
       ],
-      "stars": 43,
+      "stars": 48,
       "fork": false,
       "features": [
-        "0.1.12 正式版，Windows Direct2D、Linux Vulkan 与 macOS Metal 呈现",
-        "区域化中文回退、TTC 字形发现及 CPU 阴影 / 路径优化",
-        "SKCanvas 绘图、PDF 页面渲染、Android CPU / SIMD 与桌面 NativeAOT"
+        "0.1.13 按应用版本选择 Avalonia 12.1.x / 12.2 适配器与宿主",
+        "彩色 Emoji、按码点字体回退，优化 CPU 阴影缓存与路径分配",
+        "Vulkan / Metal 渐变和平铺，编解码升级至 SimdCodecs 2.1.0"
       ],
-      "note": "使用 .NET 10，桌面接受 Avalonia 12.1.0+，Android 接受 12.1.5+，直接引用包需统一版本。macOS Metal 有缩放后帧尺寸与 DPI 的已知验证记录，可用 UseCpu() 回退。中文字体按文档选择静态 TrueType glyf 轮廓，iOS Metal 示例需设备验收。",
-      "command": "dotnet add package SimdSkia.Avalonia.Desktop --version 0.1.12",
+      "note": "使用 .NET 10，直接引用的 SimdSkia.* 与 Avalonia 包分别统一版本，字体覆盖取决于格式和整形能力。macOS Metal 缩放后的帧尺寸 / DPI 问题仍有验证记录，可通过 UseCpu() 选择 CPU，发布矩阵使用显式 CPU 路径。",
+      "command": "dotnet add package SimdSkia.Avalonia.Desktop --version 0.1.13",
       "owner": "donet-org-cn",
       "repositoryId": 1428164442,
       "nugetPackages": [
@@ -200,24 +200,24 @@
       "category": "infra",
       "icon": "layers",
       "eyebrow": "用纯 .NET 读写每一帧",
-      "description": "纯托管 .NET 图像编解码库，2.0.0 提供统一 ImageCodecs API、像素缓冲区、方向校正和多帧处理，支持 SIMD 与 NativeAOT。",
+      "description": "纯托管 .NET 图像编解码库，2.1.0 新增流式行读取、异步帧操作和编码会话，连接 HTTP 请求体、管道与不可回退流。",
       "tags": [
         "图像编解码",
         "SIMD",
         "NativeAOT"
       ],
       "features": [
-        "2.0.0 统一 ImageCodecs API，支持多格式与多帧图像",
-        "PixelBuffer、指定像素布局、EXIF 方向校正与元数据传递",
-        "SIMD / NativeAOT，支持 16 位输出及可选 HEIF / HEIC 扩展"
+        "2.1.0 OpenRowReader / OpenRowReaderAsync 分行解码",
+        "WriteRowsAsync / CommitAsync 编码会话与背压友好输出",
+        "IsStreaming 检查实际内存行为，提供按格式的缓冲回退与 WASM 字节重排优化"
       ],
-      "note": "从 1.x 升级需按迁移文档改用 ImageCodecs 与 PixelFormat，并释放 IDisposable 图像。格式能力按编码器与解码器区分。HEIF / HEIC 扩展需单独安装并注册，HEVC 专利许可需另行评估。",
-      "stars": 144,
+      "note": "流式能力取决于格式变体和选项，使用 IsStreaming 检查，调用方需按行带处理以获得内存收益。PNG 动画会话需显式设置 PngWriteOptions.Animation = true。HEIF 为单独注册的扩展，按文档核对格式支持与 HEVC 许可要求。",
+      "stars": 153,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdCodecs"
       ],
-      "command": "dotnet add package Sdcb.SimdCodecs --version 2.0.0",
+      "command": "dotnet add package Sdcb.SimdCodecs --version 2.1.0",
       "maintainer": "sdcb"
     },
     {
@@ -232,7 +232,7 @@
         "RTSP / RTP",
         "WebSocket"
       ],
-      "stars": 3,
+      "stars": 5,
       "fork": false,
       "features": [
         "RTSP / RTP / MPEG-PS 媒体接入",
@@ -264,7 +264,7 @@
         "文件同步",
         "跨平台"
       ],
-      "stars": 2,
+      "stars": 3,
       "fork": false,
       "features": [
         "用户和用户组授权、配额、版本历史与回收站",
@@ -291,7 +291,7 @@
         "P2P",
         "Native AOT"
       ],
-      "stars": 1,
+      "stars": 2,
       "fork": false,
       "features": [
         "网络、分组与设备管理",
@@ -318,7 +318,7 @@
         "MQTT",
         "Modbus"
       ],
-      "stars": 0,
+      "stars": 2,
       "fork": false,
       "features": [
         "TCP / UDP / 串口 / Unix Socket / CAN",
@@ -353,7 +353,7 @@
         "多平台 CPU / GPU 原生运行包"
       ],
       "note": "该项目是原生 Paddle Inference 的绑定，需要匹配平台、架构及 CPU/GPU 的运行包，并非无原生依赖的纯 C# 推理引擎。",
-      "stars": 1458,
+      "stars": 1459,
       "fork": false,
       "nugetPackages": [
         "Sdcb.PaddleOCR",
@@ -382,7 +382,7 @@
         "WebP 支持、SimdCodecs 2.0 图像解析与 Request Trace"
       ],
       "note": "模型能力、费用和可用性取决于接入的服务商及配置。代码执行等可选工具需要按文档部署相应运行环境。",
-      "stars": 621,
+      "stars": 624,
       "fork": false,
       "nugetPackages": [],
       "command": "git clone https://github.com/sdcb/chats.git",
@@ -408,7 +408,7 @@
         "OpenCvSharp 扩展及 PaddleOCR 组件"
       ],
       "note": "需要与版本、平台和架构匹配的 OpenVINO 原生运行包。支持设备与模型能力以 OpenVINO 和仓库文档为准。",
-      "stars": 461,
+      "stars": 460,
       "fork": false,
       "nugetPackages": [
         "Sdcb.OpenVINO"

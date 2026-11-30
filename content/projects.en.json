@@ -122,43 +122,42 @@
   },
   "SimdSkia": {
     "eyebrow": "Build the next frame",
-    "description": "A C# 2D renderer. Version 0.1.12 adds macOS Metal presentation, CJK / TTC font fixes and CPU shadow / path-allocation improvements for Avalonia desktops and Android.",
+    "description": "A C# 2D renderer. Version 0.1.13 supports Avalonia 12.2 and Fluent2, adding color emoji, per-codepoint font fallback and GPU gradients and tiling.",
     "tags": [
       "2D rendering",
       "Avalonia",
       "SIMD"
     ],
     "features": [
-      "Stable 0.1.12 with Windows Direct2D, Linux Vulkan and macOS Metal presentation",
-      "Regional CJK fallback, TTC glyph discovery and CPU shadow / path improvements",
-      "SKCanvas drawing, PDF pages, Android CPU / SIMD and desktop NativeAOT"
+      "0.1.13 selects Avalonia 12.1.x / 12.2 adapters and hosts for the application",
+      "Color emoji and per-codepoint fallback, with CPU shadow caching and path-allocation improvements",
+      "Vulkan / Metal gradients and tiling, with SimdCodecs 2.1.0"
     ],
-    "note": "Requires .NET 10. Desktop accepts Avalonia 12.1.0+ and Android 12.1.5+, with directly referenced packages aligned. macOS Metal has documented frame-size / DPI issues after scaling, with UseCpu() available as fallback. Select static TrueType glyf fonts for Chinese using the guide. iOS Metal examples need device validation.",
-    "overview": "SimdSkia 0.1.12 combines macOS Metal window presentation, CJK / TTC font fixes and CPU shadow and rasterization improvements. Windows prefers Direct2D, Linux prefers Vulkan, and macOS presents through CAMetalLayer in the Avalonia native host, with GPU layers, blur and shadows. CJK fallback selects SC / TC fonts by region and prioritizes explicit fonts. CPU shadows convolve alpha channels, while path rasterization reuses temporary lists. SKCanvas image generation, PDF rendering, Android CPU / SIMD and desktop NativeAOT remain available.",
+    "note": "Requires .NET 10. Align directly referenced SimdSkia.* packages and Avalonia packages within each family. Font coverage depends on format and shaping support. macOS Metal has documented frame-size / DPI issues after scaling. UseCpu() selects CPU rendering, which is used by the release matrix.",
+    "overview": "SimdSkia 0.1.13 supports Avalonia 12.2.0 and Fluent2 desktops. Builds select 12.1.x or 12.2 adapters and platform hosts based on the resolved application version. Font fallback selects faces per codepoint and loads them on demand. Color emoji supports sbix, COLRv0/CPAL and CBDT/CBLC. CPU rendering reuses eligible shadow blur results and path scratch space. Vulkan / Metal add radial and sweep gradients and image tiling, while Direct2D handles supported radial gradients natively. Image codecs use SimdCodecs 2.1.0.",
     "scenarios": [
       "Generate PNG images with SKCanvas in services or console apps",
       "Evaluate CPU, Direct2D and Vulkan backends in Avalonia desktop applications",
       "Integrate CPU / SIMD rendering on Avalonia Android or render PDF pages as images"
     ],
     "requirements": [
-      ".NET 10 with directly referenced SimdSkia.* packages aligned to 0.1.12",
-      "Avalonia 12.1.0+ on desktop and 12.1.5+ on Android, checking host and interface compatibility",
-      "Static TrueType glyf fonts with required Chinese glyphs and platform drivers for GPU rendering"
+      ".NET 10 with directly referenced SimdSkia.* packages aligned to 0.1.13",
+      "Keep Avalonia packages on one version and follow the desktop 12.1.x / 12.2 and Android compatibility guide",
+      "Assess emoji, fallback and GPU presentation with your font formats, shaping needs and device drivers"
     ],
     "steps": [
-      "Choose SimdSkia, SimdSkia.Avalonia.Desktop or Android packages at 0.1.12.",
-      "Configure UseSimdSkiaDesktop() or UseSimdSkiaAndroid() and align Avalonia packages.",
-      "Configure supported Chinese fonts and check fallback, scaling and DPI on real pages.",
-      "Use options.UseCpu() for explicit CPU rendering and assess quality, allocations and memory with the release reports."
+      "Install SimdSkia.Avalonia.Desktop 0.1.13 or the drawing, Android or PDF package you need.",
+      "Configure the platform entry point and inspect the selected adapters and hosts in build output.",
+      "Validate Fluent2, fonts, emoji, DPI and gradients on real pages, selecting UseCpu() on macOS when needed."
     ],
     "resources": [
       {
-        "title": "Version 0.1.12 release notes, font fixes and measurements",
-        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.12"
+        "title": "Version 0.1.13 release notes and validation",
+        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.13"
       },
       {
-        "title": "macOS Metal setup and validation",
-        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.12/docs/MACOS-METAL-2026-11-20.md"
+        "title": "Avalonia version and host selection",
+        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.13/docs/AVALONIA-VERSION-COMPATIBILITY.md"
       }
     ]
   },
@@ -290,32 +289,44 @@
   "SimdPaddleOCR": {
     "title": "SimdPaddleOCR",
     "eyebrow": "Read the text inside your images",
-    "description": "Pure C# PP-OCRv6 detection and recognition. Current source embeds SimdOnnx, adds standalone page-orientation classification and fixes recognition-score probability calculation.",
+    "description": "Pure C# PP-OCRv6 detection and recognition. Version 2.2.0 updates model-aware boxes, fixes Metal regressions and adds optional word-spacing and small-image scaling.",
     "tags": [
       "OCR",
       "PP-OCRv6",
       "SIMD"
     ],
     "features": [
-      "PP-OCRv6 detection, orientation classification and recognition with interleaved pixel inputs",
-      "Current main branch embeds SimdOnnx submodule source with internal engine types",
-      "Standalone page orientation, recognition-score fixes and SimdCodecs decoding"
+      "Model-aware boxes in 2.2.0, with UnclipRatio 1.6 for small / medium and 1.4 for tiny",
+      "Metal batching and memory reuse, with optional SpaceGapRatio / MinSideLength",
+      "Source-embedded SimdOnnx, standalone page orientation and multiple pixel-memory layouts"
     ],
-    "note": "The published core package is 2.0.0. Follow the matching commits and model documentation for source additions. Page orientation needs the DocumentOrientation model. GPU execution requires .NET 10 and compatible drivers. Manage models and pixel-buffer lifetimes as documented.",
-    "overview": "SimdPaddleOCR implements PP-OCRv6 detection, orientation classification and recognition in C#. Current main embeds SimdOnnx through a git submodule, with all engine types internal. PaddleOcrDocumentOrientationClassifier provides an independent stage for 90° / 180° / 270° page rotation before OCR. The fused CTC path now calculates RecognitionScore as a softmax probability. The core accepts BGR24, RGB24, BGRA32 and RGBA32 memory, with SimdCodecs 2.0 examples. The published core remains version 2.0.0.",
+    "note": "2.2.0 changes the default UnclipRatio for small / medium. Set 1.4 explicitly to retain the previous box expansion. SpaceGapRatio and MinSideLength default to disabled. Tiny model package 1.0.1 fixes its U+3000 dictionary entry. GPU execution needs .NET 10 and compatible drivers, with pixel-buffer lifetime managed as documented.",
+    "overview": "SimdPaddleOCR 2.2.0 provides managed PP-OCRv6 detection, orientation classification and recognition with source-embedded SimdOnnx. Default box expansion becomes 1.6 for small / medium and stays 1.4 for tiny. Metal parallel reductions, batched submissions and shared arenas improve the performance and memory regressions introduced in 2.1. Optional SpaceGapRatio inserts spaces and MinSideLength enlarges small images before detection. Standalone page orientation, SimdCodecs examples and BGR24 / RGB24 / BGRA32 / RGBA32 inputs are available.",
     "scenarios": [
       "Extract text from images and documents in .NET",
       "Study managed ONNX and SIMD inference",
       "Compare pixel-layout and image-decoder integration"
     ],
     "requirements": [
-      "Prepare .NET, models, and image decoding as documented",
-      "Verify supported formats, models, and GPU backends"
+      "Use the supported target framework, with .NET 10 and Vulkan / Metal drivers for GPU execution",
+      "Install core 2.2.0 with matching models, including ChineseV6Tiny 1.0.1 for tiny users",
+      "Review model-aware box defaults on upgrade and assess optional spacing and scaling on application data"
     ],
     "steps": [
-      "Install Sdcb.SimdPaddleOCR and matching models, initializing git submodules for source builds.",
-      "Decode images and prepare pixel memory using your version documentation, keeping buffers alive during inference.",
-      "For page rotation, use the DocumentOrientation model and standalone classifier before OCR."
+      "Install Sdcb.SimdPaddleOCR 2.2.0 and matching models, using tiny model version 1.0.1.",
+      "Prepare pixel memory and keep it valid during inference. Run the page-orientation classifier first when needed.",
+      "Choose SpaceGapRatio and MinSideLength for your inputs, or set UnclipRatio = 1.4f to preserve previous box expansion.",
+      "Evaluate throughput, memory and accuracy with matching datasets and scoring rules from the platform reports."
+    ],
+    "resources": [
+      {
+        "title": "Version 2.2.0 changes and default behavior",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v2.2.0"
+      },
+      {
+        "title": "Platform performance, memory and scoring methodology",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/v2.2.0/docs/perf.md"
+      }
     ]
   },
   "PaddleSharp": {
@@ -474,46 +485,47 @@
   },
   "SimdCodecs": {
     "eyebrow": "Decode every frame in managed .NET",
-    "description": "Pure managed .NET image codecs. Version 2.0.0 adds the unified ImageCodecs API, pixel buffers, orientation handling and multi-frame processing, with SIMD and NativeAOT.",
+    "description": "Pure managed .NET image codecs. Version 2.1.0 adds streaming row readers, async frame operations and encoder sessions for HTTP bodies, pipes and forward-only streams.",
     "tags": [
       "Image codecs",
       "SIMD",
       "NativeAOT"
     ],
     "features": [
-      "Unified ImageCodecs APIs in 2.0.0 for multiple formats and frames",
-      "PixelBuffer, explicit pixel layouts, EXIF orientation and metadata propagation",
-      "SIMD / NativeAOT, 16-bit output and optional HEIF / HEIC decoding"
+      "Streaming row decoding through OpenRowReader / OpenRowReaderAsync in 2.1.0",
+      "WriteRowsAsync / CommitAsync sessions for back-pressure-friendly output",
+      "IsStreaming reports memory behavior, with per-format buffering fallbacks and WASM shuffle improvements"
     ],
-    "note": "Upgrade 1.x callers using the migration guide for ImageCodecs and PixelFormat, and dispose IDisposable images. Format capabilities depend on the encoder and decoder. HEIF / HEIC requires a separately installed and registered extension and assessment of HEVC patent obligations.",
-    "overview": "Maintained by sdcb, SimdCodecs supplies managed .NET 10 image codecs. Stable 2.0.0 unifies encoding and decoding under ImageCodecs, with pixel layout selection, regions, scaling and EXIF orientation handling. PixelBuffer manages pixels and metadata. Formats include JPEG, PNG, WebP, TIFF, GIF, BMP, ICO, QOI and Netpbm, with JPEG 2000 / JBIG2 decoding and an optional HEIF / HEIC extension. It supports frame readers, 16-bit samples, SIMD and NativeAOT. Current main-branch work also uses PackedSimd.Swizzle for WebAssembly byte shuffles in PNG, BMP and pixel-format conversions.",
+    "note": "Streaming depends on format variants and options. Check IsStreaming and process row bands in the caller for bounded-memory benefits. PNG animation sessions require PngWriteOptions.Animation = true. HEIF is separately installed and registered, with format support and HEVC licensing reviewed as documented.",
+    "overview": "SimdCodecs 2.1.0 adds streaming I/O to ImageCodecs for HTTP bodies, pipes and forward-only streams. OpenRowReader / OpenRowReaderAsync supply pixel bands and encoder sessions expose WriteRowsAsync and CommitAsync. ImageDecoder.Open(Stream) initially reads headers, seekable TIFF reads by offset and supported BMP inputs read in bands. Progressive JPEG, interlaced / animated PNG, orientation transforms and other options can use buffered fallbacks, reported by IsStreaming. This release also optimizes browser-wasm byte shuffles and fixes gain-map reading for NUL-padded XMP.",
     "scenarios": [
       "Build image-loading, conversion and thumbnail workflows in .NET services",
       "Provide RGB / BGRA / grayscale buffers to OCR, computer vision or desktop rendering",
       "Evaluate managed decoding in NativeAOT or WebAssembly environments"
     ],
     "requirements": [
-      ".NET 10 with version 2.0.0 documentation and PixelFormat APIs",
-      "Check encoding, decoding, bit-depth and animation support per format, with hardware-selected SIMD and scalar fallback",
-      "Install Sdcb.SimdCodecs.Heif and call ImageCodecs.Register for HEIF / HEIC"
+      ".NET 10 with 2.1.0 documentation and individual format support lists",
+      "Check IsStreaming and consume or produce row bands when bounded memory matters",
+      "Set Animation = true for PNG animation sessions and use seekable streams for TIFF layouts requiring offsets"
     ],
     "steps": [
-      "Install Sdcb.SimdCodecs 2.0.0 and inspect headers with ImageCodecs.TryReadInfo.",
-      "Use ImageCodecs.Decode(data, PixelFormat.Rgba32, options) to obtain a PixelBuffer and dispose it with using.",
-      "Use TryDecodeInto for caller-owned buffers, pass layout, stride and metadata when encoding, and follow the migration table for 1.x callers."
+      "Install Sdcb.SimdCodecs 2.1.0, retaining ImageCodecs.Decode for whole-image workflows.",
+      "Use OpenRowReaderAsync(requestBody, PixelFormat.Rgb24) and read row bands.",
+      "Create an encoder session, add a frame, call WriteRowsAsync in bands and finish with CommitAsync.",
+      "Inspect IsStreaming, cancellation and truncation handling, selecting buffering or animation options as needed."
     ],
     "resources": [
       {
-        "title": "Author introduction and implementation notes (Chinese)",
+        "title": "Version 2.1.0 streaming APIs, compatibility and memory measurements",
+        "url": "https://github.com/sdcb/SimdCodecs/releases/tag/v2.1.0"
+      },
+      {
+        "title": "Format support and known limits",
+        "url": "https://github.com/sdcb/SimdCodecs/blob/v2.1.0/docs/known-gaps.md"
+      },
+      {
+        "title": "Author introduction (Chinese)",
         "url": "https://www.cnblogs.com/sdcb/p/23486182/20261029-simdcodecs-intro"
-      },
-      {
-        "title": "Version 2.0.0 documentation and examples",
-        "url": "https://github.com/sdcb/SimdCodecs/tree/v2.0.0"
-      },
-      {
-        "title": "Version 2.0.0 release notes and format boundaries",
-        "url": "https://github.com/sdcb/SimdCodecs/releases/tag/v2.0.0"
       }
     ]
   },

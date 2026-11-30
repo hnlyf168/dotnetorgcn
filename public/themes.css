@@ -10,3 +10,11 @@ body{background:var(--bg);color:var(--text)}.site-header{background:var(--header
 @media(max-width:1120px){.header-inner{height:76px}.main-nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--card-shadow);padding:12px 30px;margin:0!important;max-height:calc(100dvh - 105px);overflow:auto}.main-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0!important}.main-nav>a,.nav-projects>a{padding:13px 5px}.menu-toggle{display:flex}.nav-projects{flex-wrap:wrap;justify-content:space-between}.projects-dropdown{position:static;left:auto;top:auto;transform:none;width:100%;max-height:none;margin:4px 0 12px;padding:22px}.dropdown-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.header-inner{height:71px}.main-nav{top:71px;padding:10px 20px}.header-actions{gap:14px}.header-actions .github-button{display:none}.theme-toggle{width:31px;height:31px;padding:6px}.dropdown-groups{grid-template-columns:1fr}}
 @media(max-width:360px){.header-actions{gap:10px}.language-switch svg{display:none}.theme-toggle{width:29px;height:29px}.theme-toggle .icon{width:16px;height:16px}}
+.project-article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-article .requirements-list .text-link {
+  display: inline;
+  white-space: normal;
+}
