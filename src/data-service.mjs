@@ -1,4 +1,5 @@
 import {profileHighlights,rosterWithProfiles} from './member-profile.mjs';
+import {mergePackage} from './package-metadata.mjs';
 export const projectSlug=project=>project.slug||project.name.toLowerCase();
 const numeric=value=>Number.isFinite(value)&&value>=0?value:0;
 const iso=value=>value&&!Number.isNaN(Date.parse(value))?value:null;
@@ -15,9 +16,9 @@ export function createDataService({projects,members,snapshot={},token='',fetcher
     return response.json();
   }
   function fallback(project){const slug=projectSlug(project);return {slug,name:project.title,owner:project.owner,repository:`https://github.com/${project.owner}/${project.name}`,stars:numeric(project.stars),forks:null,issues:null,pushedAt:null,packages:[],stargazers:{users:[],available:false,hasMore:false,page:1},...snapshot.projects?.[slug],source:'snapshot',updatedAt:snapshot.projects?.[slug]?.updatedAt||snapshot.generatedAt||null};}
-  async function packageInfo(id,{dependencies=false}={}){
+  async function packageInfo(id,{dependencies=false,prerelease=true}={}){
     if(!/^[a-z0-9_.-]+$/i.test(id))throw new Error('Invalid NuGet package ID');
-    const query=`/query?q=${encodeURIComponent('packageid:'+id)}&prerelease=true&semVerLevel=2.0.0&take=5`;
+    const query=`/query?q=${encodeURIComponent('packageid:'+id)}&prerelease=${Boolean(prerelease)}&semVerLevel=2.0.0&take=5`;
     let item;
     for(const host of ['azuresearch-ea.nuget.org','azuresearch-usnc.nuget.org']){
       const search=await json(`https://${host}${query}`).catch(()=>null);
@@ -74,9 +75,9 @@ export function createDataService({projects,members,snapshot={},token='',fetcher
     if(people&&entry.nugetPackages?.length){
       const cachedPackages=result.packages||[];
       result.packages=await Promise.all(entry.nugetPackages.map(async id=>{
-        try{return await packageInfo(id,{dependencies:true});}
+        const cached=cachedPackages.find(item=>item.id.toLowerCase()===id.toLowerCase());
+        try{return mergePackage(cached,await packageInfo(id,{dependencies:true,prerelease:Boolean(cached?.prerelease||cached?.version?.includes('-'))}));}
         catch{
-          const cached=cachedPackages.find(item=>item.id.toLowerCase()===id.toLowerCase());
           return cached?{...cached,stale:true}:{id,available:false,stale:true};
         }
       }));
