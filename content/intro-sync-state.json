@@ -1,0 +1,94 @@
+{
+  "projects": {
+    "438879179": {
+      "name": "PaddleSharp",
+      "fingerprint": "3db0732efd1475f05bc72a02249f6b241e809ccb8064d38921c56e54a3267b1a",
+      "seededAt": "2026-12-11T05:08:07.232Z"
+    },
+    "503262186": {
+      "name": "Sdcb.FFmpeg",
+      "fingerprint": "bd9f58d89cca56e5714ad9769a5fd94ed6b57769a8b68c9c3e7b640663ae802c",
+      "seededAt": "2026-12-11T05:08:10.167Z"
+    },
+    "588893658": {
+      "name": "Arithmetic",
+      "fingerprint": "fbce6d540219eafe5ba206b783f5773ed392bdd1dac55c1b9f842b3d6b685cfe",
+      "seededAt": "2026-12-11T05:08:11.212Z"
+    },
+    "675551868": {
+      "name": "OpenVINO.NET",
+      "fingerprint": "87df7dabf37bcee904a9f0e4038fcca1d68a447b18dba28661d54a92bfc63846",
+      "seededAt": "2026-12-11T05:08:09.212Z"
+    },
+    "886441325": {
+      "name": "chats",
+      "fingerprint": "b6f4373544441b45ef516b33e7d40a537bb2804afca44fb10eaad64c80ec0767",
+      "seededAt": "2026-12-11T05:08:08.226Z"
+    },
+    "1269289563": {
+      "name": "ProtoBus",
+      "fingerprint": "b179dc014470f0579e74b474b685ad266b144498e003762a082c9fa1ab765f71",
+      "seededAt": "2026-12-11T05:08:06.240Z"
+    },
+    "1357905477": {
+      "name": "SimdPaddleOCR",
+      "fingerprint": "77ecedc28e00e4aea6513053fd65b3e599cd80b5dce56fbdbd5887cdf276ec5c",
+      "seededAt": "2026-12-11T05:07:56.028Z"
+    },
+    "1390432042": {
+      "name": "p2pvpn",
+      "fingerprint": "d0b364c3280c83cc01087c931a7a12454696a655dd5e34634fad8dc6baf84898",
+      "seededAt": "2026-12-11T05:08:05.128Z"
+    },
+    "1414493628": {
+      "name": "FunAsrNet",
+      "fingerprint": "8e5af687abebfe37c8564f78a021b1b70f170b02bbad96b9fa4f47a81e9f32bf",
+      "seededAt": "2026-12-11T05:07:52.711Z"
+    },
+    "1418580617": {
+      "name": "SimdYolo",
+      "fingerprint": "05a1e685056a3f452c771ef1b520bfbb173a0017c87778cfed5fb2f937186ba6",
+      "seededAt": "2026-12-11T05:07:53.696Z"
+    },
+    "1424030465": {
+      "name": "yunsevo",
+      "fingerprint": "343c9203caa3041fef36881ef28685523072e7d1a1af132ef2cbb3c360faf952",
+      "seededAt": "2026-12-11T05:08:03.258Z"
+    },
+    "1428164442": {
+      "name": "SimdSkia",
+      "fingerprint": "367037947dc21266896c54c89c5172b51a9ba744affa2d172698f01bdfc8498c",
+      "seededAt": "2026-12-11T05:07:58.221Z"
+    },
+    "1431901367": {
+      "name": "PureDb",
+      "fingerprint": "304fa067b37c7419c0f69dcdc610ed88e51a6a9cdd24ecb7da6f3dafce241869",
+      "seededAt": "2026-12-11T05:07:57.057Z"
+    },
+    "1432984890": {
+      "name": "Serein",
+      "fingerprint": "6d254c284e4d89fe16166525781b4a766d9555dbb20a8fbc5278379c1a9fa72c",
+      "seededAt": "2026-12-11T05:08:02.227Z"
+    },
+    "1435455167": {
+      "name": "SimdCodecs",
+      "fingerprint": "b831556357365fe93ed931ca7c1de2a8e73ef9833a0132ee34f251c769f73ac8",
+      "seededAt": "2026-12-11T05:07:59.699Z"
+    },
+    "1452266952": {
+      "name": "SimdFace",
+      "fingerprint": "8d974d7e54614d827e8adf3ba75261c5b9e9ff884095a8a09bfae6a456d8615f",
+      "seededAt": "2026-12-11T05:07:54.911Z"
+    },
+    "1469693588": {
+      "name": "SimdKafka",
+      "fingerprint": "13400e71c36fc4816b25173dba8ddc9946fd9383b600f597661d0520539198d8",
+      "seededAt": "2026-12-11T05:08:00.897Z"
+    },
+    "1482940561": {
+      "name": "DotNetDesk",
+      "fingerprint": "a68ee9ae82663991d342c438c9e85d2237df36e2a59852b32d86882c6672c6c0",
+      "seededAt": "2026-12-11T05:08:04.227Z"
+    }
+  }
+}
