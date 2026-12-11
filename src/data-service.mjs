@@ -72,7 +72,14 @@ export function createDataService({projects,members,snapshot={},token='',fetcher
     }catch{repo=null;}
     }
     if(people&&entry.nugetPackages?.length){
-      try{result.packages=[await packageInfo(entry.nugetPackages[0],{dependencies:people})];}catch{result.packages=(result.packages||[]).map(item=>({...item,stale:true}));}
+      const cachedPackages=result.packages||[];
+      result.packages=await Promise.all(entry.nugetPackages.map(async id=>{
+        try{return await packageInfo(id,{dependencies:true});}
+        catch{
+          const cached=cachedPackages.find(item=>item.id.toLowerCase()===id.toLowerCase());
+          return cached?{...cached,stale:true}:{id,available:false,stale:true};
+        }
+      }));
     }
     if(people){
       page=Math.min(100,Math.max(1,Math.floor(Number(page)||1)));

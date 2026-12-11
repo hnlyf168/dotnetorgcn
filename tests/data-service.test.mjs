@@ -50,6 +50,27 @@ test('NuGet does not fetch catalog URLs outside the NuGet service',async()=>{
   const info=await service.packageInfo('Example',{dependencies:true});assert.equal(info.dependenciesAvailable,false);assert.equal(info.downloads,3);
 });
 
+test('project refresh retains every configured package and isolates an extension outage',async()=>{
+  const ids=['Example.Core','Example.Gpu','Example.Orm'];
+  const packages=ids.map(id=>({id,available:true,version:'1.0.0',downloads:10}));
+  const service=createDataService({projects:[{...project,nugetPackages:ids}],members,snapshot:{projects:{example:{packages}}},fetcher:async url=>{
+    if(url.includes('raw.githubusercontent.com'))return reply(document);
+    if(url.includes('/query?')){
+      const id=new URL(url).searchParams.get('q').slice('packageid:'.length);
+      if(id==='Example.Gpu')return new Response(null,{status:503});
+      return reply({data:[{id,version:'1.1.0',totalDownloads:20}]});
+    }
+    if(url.includes('api.nuget.org/'))return reply({items:[{items:[{catalogEntry:{version:'1.1.0',dependencyGroups:[]}}]}]});
+    throw new Error('Unexpected URL');
+  }});
+  const result=await service.project('example',{people:true});
+  assert.deepEqual(result.packages.map(p=>p.id),ids);
+  assert.deepEqual(result.packages.map(p=>p.version),['1.1.0','1.0.0','1.1.0']);
+  assert.equal(result.packages[1].available,true);assert.equal(result.packages[1].stale,true);
+  assert.equal(result.packages[0].dependenciesAvailable,true);assert.equal(result.packages[2].dependenciesAvailable,true);
+  assert.equal(packages[1].stale,undefined);
+});
+
 test('NuGet finds newly indexed packages on the alternate official search node',async()=>{
   for(const primaryStatus of [200,503]){
     const hosts=[];
