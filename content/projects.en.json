@@ -1,7 +1,7 @@
 {
   "FunAsrNet": {
     "eyebrow": "Let applications understand speech",
-    "description": "Pure C# Mandarin ASR and TTS. Version 1.0.1 publishes core and Vulkan NuGet packages, covering live transcription, 175 voices and telephone audio processing.",
+    "description": "Pure C# Mandarin ASR and TTS. Version 1.0.2 improves original-weight inference and memory use, with CPU SIMD, optional Vulkan, 175 voices and telephone audio.",
     "tags": [
       "Speech recognition",
       "Mandarin TTS",
@@ -9,12 +9,12 @@
       "Vulkan"
     ],
     "features": [
-      "Core and Vulkan NuGet packages in 1.0.1, with CPU SIMD / GPU kernel improvements",
+      "Lossless compact weight storage in 1.0.2 improves CPU / Vulkan inference and weight caching",
       "Mandarin ASR, VAD, WebSocket previews and Chinese TTS",
-      "Fixed BF16 / FP32 weight expansion and telephone audio processing"
+      "Fixed F16 / Q8 and original FP32 weights, with precision checks and same-machine benchmarks"
     ],
     "note": "The core targets .NET 10+. Prepare weights, lexicons and phoneme assets using the documentation. Supported configurations use fixed Fun-ASR, FSMN VAD and Chinese VITS models. Enable Vulkan explicitly through the library API with compatible drivers. The web example defaults to CPU.",
-    "overview": "FunAsrNet 1.0.1 publishes core and Vulkan extension NuGet packages for Mandarin recognition, Chinese VITS synthesis, FSMN VAD and telephone audio on .NET 10+. CPU improvements cover SIMD feature extraction, FFT, RoPE, vocabulary scanning, FP32 blocked matrices and Q8 integer reductions. The Vulkan extension adds FP32 matrix pipelines, grouped projections and long-sequence attention. Tools expand supported BF16 / FP32 weights losslessly into FP32 GGUF, with C#, CLI, HTTP / WebSocket and browser examples.",
+    "overview": "FunAsrNet 1.0.2 brings Mandarin recognition, Chinese VITS synthesis, FSMN VAD and telephone audio to .NET 10+. It checks the entire decoder matrix and stores FP32 weights compactly only when their original bits can be reconstructed exactly before CPU / Vulkan arithmetic. This reduces original-weight latency and cache use. Release reports include transcript, token and tensor consistency checks, plus matched-weight C++ CPU comparisons on fixed hardware. CLI, HTTP / WebSocket and browser examples are included.",
     "scenarios": [
       "Explore Mandarin transcription and speech output in .NET apps",
       "Experiment with browser microphones, WebSockets, and VAD segmentation",
@@ -26,19 +26,19 @@
       "Optional Vulkan needs the matching extension, system loader and compatible drivers"
     ],
     "steps": [
-      "Install FunAsrNet 1.0.1 and prepare ASR / VAD or Chinese TTS models and assets.",
+      "Install FunAsrNet 1.0.2 and prepare SHA-256 verified ASR / VAD or Chinese TTS models and assets.",
       "Validate your audio with FunAsr.Transcribe or MandarinTts.Synthesize.",
-      "For GPU use, install FunAsrNet.Vulkan 1.0.1, set FloatBackend before inference and manage its lifetime.",
-      "Build the source service for WebSocket and browser demos, following model, queue and concurrency settings."
+      "For GPU use, install FunAsrNet.Vulkan 1.0.2, set FloatBackend before inference and manage its lifetime.",
+      "Use the 1.0.2 precision and benchmark reports to assess original weights, F16 / Q8, first requests and concurrent workloads separately."
     ],
     "resources": [
       {
-        "title": "Version 1.0.1 release notes and validation",
-        "url": "https://github.com/donet-org-cn/FunAsrNet/releases/tag/v1.0.1"
+        "title": "Version 1.0.2 release notes, precision and performance",
+        "url": "https://github.com/donet-org-cn/FunAsrNet/releases/tag/v1.0.2"
       },
       {
         "title": "Model setup and verification",
-        "url": "https://github.com/donet-org-cn/FunAsrNet/blob/main/doc/models.md"
+        "url": "https://github.com/donet-org-cn/FunAsrNet/blob/v1.0.2/doc/models.md"
       }
     ]
   },
@@ -91,73 +91,89 @@
   },
   "PureDb": {
     "eyebrow": "Keep data close to your code",
-    "description": "A pure .NET 10 embedded database. Candidate 1.0.0-rc.1 covers KV, SQL, JSON, ADO.NET, transactions, snapshot backups and large-range access.",
+    "description": "A pure .NET 10 embedded database. Stable 1.1.0 offers SQL / KV, JSON, transactions, file encryption and optional EF Core, FreeSql and SqlSugar integration.",
     "tags": [
       "Database",
       "SQL",
-      "ADO.NET"
+      "ORM"
     ],
     "features": [
-      "KV / SQL, composite indexes, CTEs, window functions and C# user functions",
-      "Transactions, savepoints, multi-threaded writes and consistent backups",
-      "rc.1 large-range access, checkpoint improvements and optional SQLite file compatibility"
+      "SQL / KV, JSON, ADO.NET, transactions and consistent backups",
+      "Native .dbx files with AES-256-GCM encryption and SQLite import / export",
+      "Separate EF Core 10, FreeSql and SqlSugar packages in 1.1.0"
     ],
-    "note": "1.0.0-rc.1 is a release candidate. SQL and SQLite file compatibility have explicit limits; full SQLite SQL and the WAL file protocol are not supported. Assess performance, memory and production suitability with your own workload.",
-    "overview": "PureDb implements an embedded file database with C# and the .NET 10 standard library. Neither its core nor its optional SQLite file-compatibility package needs third-party NuGet or native libraries. Candidate 1.0.0-rc.1 provides KV, SQL, JOINs, JSON, composite indexes, foreign keys, CTEs, window functions, transactions and ADO.NET. This update focuses on large primary-key ranges, checkpoint memory reclamation, range mutations and consistent backups. Consult the SQL support list and candidate reports for limits and measured results.",
+    "note": "The core and SQLite compatibility package target .NET 10. Optional ORM packages bring their respective frameworks. Native files default to .dbx; KV and SQL use separate files. In-place SQLite access requires the compatibility package and an exclusive lock. Consult documented SQL, ORM translation and file-format limits.",
+    "overview": "Stable PureDb 1.1.0 implements an in-process SQL / KV database in C# and .NET 10, with JSON, transactions, ADO.NET, consistent backups and AES-256-GCM file encryption. Native files default to .dbx. The core imports and exports SQLite files, while the optional compatibility package accesses them in place under an exclusive lock. New independent EF Core 10, FreeSql and SqlSugar packages document entity-table creation, parameterized queries, encrypted connections and connection reuse. The core and SQLite compatibility library require no native SQLite runtime.",
     "scenarios": [
-      "Explore embedded storage for local tools and desktop apps",
-      "Query structured and JSON data through SQL or ADO.NET",
-      "Study managed database internals, transactions, and file compatibility"
+      "Provide embedded SQL / KV storage for local tools and desktop apps",
+      "Access data through ADO.NET, EF Core 10, FreeSql or SqlSugar",
+      "Configure local encryption, backups and SQLite file exchange"
     ],
     "requirements": [
-      "A .NET 10 development environment",
-      "Check SQL, transaction and concurrency boundaries for candidate 1.0.0-rc.1",
-      "Review file-compatibility limits and back up SQLite files before use"
+      ".NET 10; choose core, SQLite compatibility or ORM packages and align versions to 1.1.0",
+      "Review SQL, ORM translation, transaction and concurrency support; KV and SQL use separate files",
+      "In-place SQLite access is exclusive; standard SQLite exports from encrypted databases are plaintext"
     ],
     "steps": [
-      "Install PureDb 1.0.0-rc.1; KV and SQL APIs use separate files.",
-      "Start with parameterized queries and transactions, then explore C# user functions and backups.",
-      "Use the same version for SQLite compatibility and evaluate scale, recovery and memory using the rc.1 reports."
+      "Install PureDb 1.1.0 and create app.dbx with new SqlDatabase(\"app\").",
+      "Validate parameterized queries and transactions, then configure DatabaseEncryption and consistent backups as needed.",
+      "For ORM use, install PureDb.EntityFrameworkCore, PureDb.FreeSql or PureDb.SqlSugar 1.1.0 and initialize entity tables using its guide.",
+      "Use core import / export for SQLite exchange, or install PureDb.SqliteCompatibility for in-place access after reviewing exclusive-lock and format limits."
+    ],
+    "resources": [
+      {
+        "title": "Version 1.1.0 changelog",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/CHANGELOG.md"
+      },
+      {
+        "title": "EF Core, FreeSql and SqlSugar integration",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/docs/ORM.md"
+      },
+      {
+        "title": "Encryption and backups",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/docs/ENCRYPTION.md"
+      }
     ]
   },
   "SimdSkia": {
     "eyebrow": "Build the next frame",
-    "description": "A C# 2D renderer. Version 0.1.13 supports Avalonia 12.2 and Fluent2, adding color emoji, per-codepoint font fallback and GPU gradients and tiling.",
+    "description": "A C# 2D renderer. Version 0.1.16 adds Avalonia managed canvas, static SVG and 2D shape Lottie, with thumbnail decoding and Windows drawing improvements.",
     "tags": [
       "2D rendering",
       "Avalonia",
       "SIMD"
     ],
     "features": [
-      "0.1.13 selects Avalonia 12.1.x / 12.2 adapters and hosts for the application",
-      "Color emoji and per-codepoint fallback, with CPU shadow caching and path-allocation improvements",
-      "Vulkan / Metal gradients and tiling, with SimdCodecs 2.1.0"
+      "Managed canvas leases inherit Avalonia custom-control transforms and clips",
+      "Optional static SVG rendering and 2D shape Lottie animation",
+      "Scaled thumbnail decoding, Windows device reuse and frame scheduling"
     ],
-    "note": "Requires .NET 10. Align directly referenced SimdSkia.* packages and Avalonia packages within each family. Font coverage depends on format and shaping support. macOS Metal has documented frame-size / DPI issues after scaling. UseCpu() selects CPU rendering, which is used by the release matrix.",
-    "overview": "SimdSkia 0.1.13 supports Avalonia 12.2.0 and Fluent2 desktops. Builds select 12.1.x or 12.2 adapters and platform hosts based on the resolved application version. Font fallback selects faces per codepoint and loads them on demand. Color emoji supports sbix, COLRv0/CPAL and CBDT/CBLC. CPU rendering reuses eligible shadow blur results and path scratch space. Vulkan / Metal add radial and sweep gradients and image tiling, while Direct2D handles supported radial gradients natively. Image codecs use SimdCodecs 2.1.0.",
+    "note": "Use .NET 10 and align directly referenced SimdSkia.* packages to 0.1.16. The SVG package targets Avalonia 12.2+. Lottie supports a 2D shape subset, excluding image / text layers, masks and expressions. Assess third-party binary Skia interfaces, fonts and platform GPU behavior using the compatibility documentation.",
+    "overview": "SimdSkia 0.1.16 provides C# 2D drawing and Avalonia backends without the Google Skia native library. New ManagedCanvas leases let recompiled custom controls draw with compatible canvases while inheriting transforms and clips. The optional Svg package reads and rasterizes static SVG, and the compatibility layer supports 2D shape Lottie animation. SKCodec adds scaled JPEG / WebP / GIF reads, with reduced IDCT for eligible JPEG thumbnails. Windows improves Direct2D device reuse, frame scheduling and selected repeated allocations. Image codecs use SimdCodecs 2.1.0.",
     "scenarios": [
-      "Generate PNG images with SKCanvas in services or console apps",
-      "Evaluate CPU, Direct2D and Vulkan backends in Avalonia desktop applications",
-      "Integrate CPU / SIMD rendering on Avalonia Android or render PDF pages as images"
+      "Generate images with SKCanvas in console apps or services",
+      "Migrate Avalonia custom controls and integrate static SVG or shape animation",
+      "Assess desktop GPU, Android CPU / SIMD and PDF rasterization by platform"
     ],
     "requirements": [
-      ".NET 10 with directly referenced SimdSkia.* packages aligned to 0.1.13",
-      "Keep Avalonia packages on one version and follow the desktop 12.1.x / 12.2 and Android compatibility guide",
-      "Assess emoji, fallback and GPU presentation with your font formats, shaping needs and device drivers"
+      ".NET 10 with directly referenced SimdSkia.* packages aligned to 0.1.16",
+      "Align Avalonia packages; optional SimdSkia.Avalonia.Svg requires Avalonia 12.2+",
+      "Check static SVG, Lottie subsets, font shaping and third-party controls against actual resources"
     ],
     "steps": [
-      "Install SimdSkia.Avalonia.Desktop 0.1.13 or the drawing, Android or PDF package you need.",
-      "Configure the platform entry point and inspect the selected adapters and hosts in build output.",
-      "Validate Fluent2, fonts, emoji, DPI and gradients on real pages, selecting UseCpu() on macOS when needed."
+      "Install SimdSkia.Avalonia.Desktop 0.1.16 or the drawing, Android or PDF package you need.",
+      "For custom controls, add ManagedCanvas, enable UseSimdSkiaDesktop(o => o.UseManagedCanvasLease()) and dispose canvas leases with using.",
+      "Use SvgDocumentImage.Load / Rasterize for static SVG, or LottieShapeAnimation for supported shape animations.",
+      "Validate DPI, fonts, thumbnails, animation and GPU behavior on real pages; select UseCpu() when needed."
     ],
     "resources": [
       {
-        "title": "Version 0.1.13 release notes and validation",
-        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.13"
+        "title": "Version 0.1.16 release notes and integration checks",
+        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.16"
       },
       {
         "title": "Avalonia version and host selection",
-        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.13/docs/AVALONIA-VERSION-COMPATIBILITY.md"
+        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.16/docs/AVALONIA-VERSION-COMPATIBILITY.md"
       }
     ]
   },
@@ -289,61 +305,65 @@
   "SimdPaddleOCR": {
     "title": "SimdPaddleOCR",
     "eyebrow": "Read the text inside your images",
-    "description": "Pure C# PP-OCRv6 detection and recognition. Version 2.2.0 updates model-aware boxes, fixes Metal regressions and adds optional word-spacing and small-image scaling.",
+    "description": "Pure C# OCR and document understanding. Version 3.0.0 adds layout analysis, tables, unwarping, seals, 11 PP-OCRv5 languages and a new web app / API.",
     "tags": [
       "OCR",
-      "PP-OCRv6",
+      "Document understanding",
       "SIMD"
     ],
     "features": [
-      "Model-aware boxes in 2.2.0, with UnclipRatio 1.6 for small / medium and 1.4 for tiny",
-      "Metal batching and memory reuse, with optional SpaceGapRatio / MinSideLength",
-      "Source-embedded SimdOnnx, standalone page orientation and multiple pixel-memory layouts"
+      "PP-OCRv6 and 11 PP-OCRv5 languages, with character allowlists / blocklists",
+      "PP-DocLayoutV4 / V3, table structure, UVDoc unwarping and seal text",
+      "CPU / Vulkan / Metal / WASM, with a new Docker workbench and /api/v1"
     ],
-    "note": "2.2.0 changes the default UnclipRatio for small / medium. Set 1.4 explicitly to retain the previous box expansion. SpaceGapRatio and MinSideLength default to disabled. Tiny model package 1.0.1 fixes its U+3000 dictionary entry. GPU execution needs .NET 10 and compatible drivers, with pixel-buffer lifetime managed as documented.",
-    "overview": "SimdPaddleOCR 2.2.0 provides managed PP-OCRv6 detection, orientation classification and recognition with source-embedded SimdOnnx. Default box expansion becomes 1.6 for small / medium and stays 1.4 for tiny. Metal parallel reductions, batched submissions and shared arenas improve the performance and memory regressions introduced in 2.1. Optional SpaceGapRatio inserts spaces and MinSideLength enlarges small images before detection. Standalone page orientation, SimdCodecs examples and BGR24 / RGB24 / BGRA32 / RGBA32 inputs are available.",
+    "note": "The core targets net10.0 / netstandard2.0. GPU execution needs .NET 10 and compatible drivers. Install task-specific models separately; model versions do not match the core version. Docker 3.0 removes /api/ocr*, /api/document and /health. Review the /api/v1, health-check and configuration migration guide.",
+    "overview": "SimdPaddleOCR 3.0.0 expands managed PP-OCRv6 into document understanding: PP-DocLayoutV4 / V3 layout and reading order, table classification and HTML merging, UVDoc unwarping and seal recognition. It also adds 11 PP-OCRv5 languages and CTC character filtering. Source-embedded SimdOnnx runs on CPU SIMD, Vulkan, Metal and WASM. The new Docker app offers Chinese / English workbenches, batch processing, Markdown / ZIP export and /api/v1 document parsing. Release reports include line-by-line comparisons with 2.2 and platform-specific measurement conditions.",
     "scenarios": [
-      "Extract text from images and documents in .NET",
-      "Study managed ONNX and SIMD inference",
-      "Compare pixel-layout and image-decoder integration"
+      "Extract text from images, multilingual documents, receipts and seals",
+      "Parse layouts and tables in reading order for Markdown or HTML output",
+      "Integrate document processing through the Docker workbench and HTTP API"
     ],
     "requirements": [
-      "Use the supported target framework, with .NET 10 and Vulkan / Metal drivers for GPU execution",
-      "Install core 2.2.0 with matching models, including ChineseV6Tiny 1.0.1 for tiny users",
-      "Review model-aware box defaults on upgrade and assess optional spacing and scaling on application data"
+      "Core supports net10.0 / netstandard2.0; use .NET 10 for Native AOT and GPU execution",
+      "Install task-specific OCR, layout, table, unwarping or seal models; the tiny model remains 1.0.1",
+      "Review API, health-check, preload and queue settings before upgrading Docker from 2.x"
     ],
     "steps": [
-      "Install Sdcb.SimdPaddleOCR 2.2.0 and matching models, using tiny model version 1.0.1.",
-      "Prepare pixel memory and keep it valid during inference. Run the page-orientation classifier first when needed.",
-      "Choose SpaceGapRatio and MinSideLength for your inputs, or set UnclipRatio = 1.4f to preserve previous box expansion.",
-      "Evaluate throughput, memory and accuracy with matching datasets and scoring rules from the platform reports."
+      "Install Sdcb.SimdPaddleOCR 3.0.0 and the models you need, then validate images with PaddleOcrAll.",
+      "Combine orientation, layout, table, unwarping and seal APIs as needed, keeping pixel memory valid during inference.",
+      "For a service, run sdcb/simdpaddleocr:3.0.0, use /api/v1/document and check /health/live and /health/ready.",
+      "Evaluate models, character filters, CPU / GPU, preloading and concurrency queues on application data using the published reports."
     ],
     "resources": [
       {
-        "title": "Version 2.2.0 changes and default behavior",
-        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v2.2.0"
+        "title": "Version 3.0.0 release and 2.x migration notes",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v3.0.0"
       },
       {
-        "title": "Platform performance, memory and scoring methodology",
-        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/v2.2.0/docs/perf.md"
+        "title": "Document understanding and models",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/main/docs/en/document.md"
+      },
+      {
+        "title": "Docker deployment and HTTP API",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/main/docs/en/docker.md"
       }
     ]
   },
   "PaddleSharp": {
     "eyebrow": "Connect .NET to the Paddle ecosystem",
-    "description": ".NET/C# bindings for Paddle Inference, with multilingual OCR, table recognition, image orientation detection and supported object-detection models.",
+    "description": ".NET/C# bindings for Paddle Inference. OCR 3.3.2 improves vertical-line crops, PP-OCRv5 textline orientation and predictor reuse.",
     "tags": [
       "PaddleOCR",
       "Native inference",
       "C#"
     ],
     "features": [
-      ".NET bindings for the Paddle Inference C API",
-      "OCR, table recognition, and supported detection models",
-      "Platform-specific CPU / GPU runtime packages"
+      "Sdcb.PaddleOCR 3.3.2 improves vertical-line crops and predictor reuse",
+      "Online full models use the PP-OCRv5 textline orientation classifier",
+      "Multilingual OCR, tables and detection models with native CPU / GPU runtime packages"
     ],
     "note": "This wraps native Paddle Inference and requires matching platform, architecture, and runtime packages. It is not a native-dependency-free C# inference engine.",
-    "overview": "PaddleSharp brings Paddle Inference and related model workflows into .NET. Its repository documents OCR, detection, orientation, Chinese segmentation, and model conversion. Choose packages, models, and runtimes for the specific task.",
+    "overview": "PaddleSharp brings Paddle Inference and related models into .NET. Sdcb.PaddleOCR and Models.Online 3.3.2 improve vertical-line crops and predictor reuse, and select the PP-OCRv5 textline orientation classifier for online full models. ChineseServerV5 uses the PP-OCRv5 server recognizer. Sdcb.PaddleInference is currently 3.3.1; packages have independent versions. Choose models, platform-native runtime packages and GPU environments for your task.",
     "scenarios": [
       "Integrate OCR and table recognition into .NET document workflows",
       "Evaluate Paddle models across CPU / GPU environments",
@@ -354,8 +374,19 @@
       "Matching CUDA and drivers for GPU packages"
     ],
     "steps": [
-      "Choose task-specific core, model, and runtime packages using the documentation.",
-      "Start with a minimal example and validate your own images and environment."
+      "Install Sdcb.PaddleOCR 3.3.2, then select models and native platform packages, checking each package version independently.",
+      "Upgrade online models to Models.Online 3.3.2 and check the PP-OCRv5 textline classifier against native Paddle Inference compatibility.",
+      "Validate horizontal, vertical and rotated text on your images, and assess throughput and concurrency with predictor reuse."
+    ],
+    "resources": [
+      {
+        "title": "OCR usage and textline orientation",
+        "url": "https://github.com/sdcb/PaddleSharp/blob/master/docs/ocr.md"
+      },
+      {
+        "title": "Sdcb.PaddleOCR 3.3.2",
+        "url": "https://www.nuget.org/packages/Sdcb.PaddleOCR/3.3.2"
+      }
     ]
   },
   "chats": {
@@ -624,6 +655,53 @@
       {
         "title": "Configuration, security and advertised addresses",
         "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/CONFIGURATION.md"
+      }
+    ]
+  },
+  "DotNetDesk": {
+    "title": "DotNetDesk",
+    "eyebrow": "Connect screens and collaborate",
+    "description": "Cross-platform .NET RDP / VNC clients, a web gateway and screen assistance. Version 1.1.1 improves Windows lock recovery and remembered console-handoff settings.",
+    "tags": [
+      "Remote desktop",
+      "RDP / VNC",
+      "Avalonia"
+    ],
+    "features": [
+      "Avalonia + SimdSkia desktop client and ASP.NET Core browser gateway",
+      "Windows / Linux X11 screen assistance with clipboard, file and audio channels",
+      "1.1.1 keeps approved connections while locked, resumes after unlock and remembers handoff settings"
+    ],
+    "note": "The application release is 1.1.1; the DotNetDesk.Core NuGet protocol library is 1.0.0. Portable clients need .NET 10 and the web gateway needs ASP.NET Core 10. Linux hosting requires X11. RD Gateway, UDP graphics, AVC and RealVNC cloud relay are not implemented.",
+    "overview": "DotNetDesk combines an Avalonia / SimdSkia desktop client, an ASP.NET Core browser gateway, Windows / Linux X11 hosts and C# RDP / VNC protocol code. Connect existing services or share an already signed-in desktop with Remote.Host. Application 1.1.1 keeps approved Windows assistance connections while locked, pauses capture, input, clipboard and audio, then resumes after unlock. Automatic physical-console handoff settings persist across reconnects and restarts. DotNetDesk.Core 1.0.0 is available separately for .NET integration.",
+    "scenarios": [
+      "Connect RDP / VNC services from Windows, Linux or macOS desktops",
+      "Access a gateway with network reachability to the target from desktop or mobile browsers",
+      "Assist on the same signed-in Windows or Linux X11 desktop"
+    ],
+    "requirements": [
+      "Use .NET 10 SDK for source builds; portable desktop and web packages require .NET / ASP.NET Core 10 runtimes respectively",
+      "Linux screen sharing requires X11, with documented system components for audio and shared drives; desktop playback uses SDL3",
+      "Configure HTTPS, certificates, allowed targets and network or token access controls for network-facing gateways"
+    ],
+    "steps": [
+      "Download the appropriate client, web gateway or host from v1.1.1 and extract the complete archive; self-contained builds include a runtime.",
+      "Connect an existing RDP / VNC service, or run Remote.Host in an unlocked desktop, enable assistance and verify the certificate fingerprint.",
+      "For browser access, deploy Remote.Web with HTTPS, allowed targets and access controls, then validate clipboard, files and audio.",
+      "Install DotNetDesk.Core 1.0.0 to embed the protocol library. Lock recovery and console handoff still follow Windows session permissions."
+    ],
+    "resources": [
+      {
+        "title": "Application 1.1.1 downloads and fixes",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/releases/tag/v1.1.1"
+      },
+      {
+        "title": "English connection, assistance and gateway guide",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/blob/v1.1.1/README.en.md"
+      },
+      {
+        "title": "Protocol library API examples",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/blob/main/src/Remote.Core/README.md"
       }
     ]
   }

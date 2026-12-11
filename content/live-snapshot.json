@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-11-30T07:20:42.295Z",
+  "generatedAt": "2026-12-11T04:31:18.842Z",
   "projects": {
     "funasrnet": {
       "slug": "funasrnet",
       "name": "FunASR.NET",
       "owner": "donet-org-cn",
       "repository": "https://github.com/donet-org-cn/FunAsrNet",
-      "stars": 74,
+      "stars": 76,
       "forks": 16,
       "issues": 1,
-      "pushedAt": "2026-11-30T00:28:39Z",
+      "pushedAt": "2026-12-10T22:58:40Z",
       "packages": [
         {
           "id": "FunAsrNet",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "available": true,
-          "downloads": 116,
+          "downloads": 133,
           "url": "https://www.nuget.org/packages/FunAsrNet",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         },
         {
           "id": "FunAsrNet.Vulkan",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "available": true,
-          "downloads": 106,
+          "downloads": 123,
           "url": "https://www.nuget.org/packages/FunAsrNet.Vulkan",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -236,7 +236,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "Apache-2.0"
     },
     "simdyolo": {
@@ -244,32 +244,32 @@
       "name": "SimdYolo",
       "owner": "donet-org-cn",
       "repository": "https://github.com/donet-org-cn/SimdYolo",
-      "stars": 39,
-      "forks": 8,
+      "stars": 40,
+      "forks": 9,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:38:20Z",
+      "pushedAt": "2026-12-10T22:57:16Z",
       "packages": [
         {
           "id": "SimdYolo",
           "available": true,
           "version": "0.11.6",
-          "downloads": 465,
+          "downloads": 535,
           "url": "https://www.nuget.org/packages/SimdYolo",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         },
         {
           "id": "SimdYolo.Training",
           "available": true,
           "version": "0.11.6",
-          "downloads": 385,
+          "downloads": 436,
           "url": "https://www.nuget.org/packages/SimdYolo.Training",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -474,7 +474,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": null
     },
     "puredb": {
@@ -482,32 +482,65 @@
       "name": "PureDb",
       "owner": "donet-org-cn",
       "repository": "https://github.com/donet-org-cn/PureDb",
-      "stars": 16,
+      "stars": 17,
       "forks": 4,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:41:05Z",
+      "pushedAt": "2026-12-10T23:06:28Z",
       "packages": [
         {
           "id": "PureDb",
           "available": true,
-          "version": "1.0.0-rc.1",
-          "downloads": 310,
+          "version": "1.1.0",
+          "downloads": 550,
           "url": "https://www.nuget.org/packages/PureDb",
-          "prerelease": true,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "prerelease": false,
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         },
         {
           "id": "PureDb.SqliteCompatibility",
           "available": true,
-          "version": "1.0.0-rc.1",
-          "downloads": 283,
+          "version": "1.1.0",
+          "downloads": 499,
           "url": "https://www.nuget.org/packages/PureDb.SqliteCompatibility",
-          "prerelease": true,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "prerelease": false,
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
+        },
+        {
+          "id": "PureDb.EntityFrameworkCore",
+          "available": true,
+          "version": "1.1.0",
+          "downloads": 0,
+          "url": "https://www.nuget.org/packages/PureDb.EntityFrameworkCore",
+          "prerelease": false,
+          "dependencies": [],
+          "dependenciesAvailable": false,
+          "updatedAt": "2026-12-11T04:26:24.620Z"
+        },
+        {
+          "id": "PureDb.FreeSql",
+          "available": true,
+          "version": "1.1.0",
+          "downloads": 0,
+          "url": "https://www.nuget.org/packages/PureDb.FreeSql",
+          "prerelease": false,
+          "dependencies": [],
+          "dependenciesAvailable": false,
+          "updatedAt": "2026-12-11T04:26:24.620Z"
+        },
+        {
+          "id": "PureDb.SqlSugar",
+          "available": true,
+          "version": "1.1.0",
+          "downloads": 0,
+          "url": "https://www.nuget.org/packages/PureDb.SqlSugar",
+          "prerelease": false,
+          "dependencies": [],
+          "dependenciesAvailable": false,
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -624,7 +657,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "MIT"
     },
     "yunsevo": {
@@ -635,7 +668,7 @@
       "stars": 3,
       "forks": 1,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:41:21Z",
+      "pushedAt": "2026-12-10T23:06:47Z",
       "packages": [],
       "stargazers": {
         "users": [
@@ -663,7 +696,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": null
     },
     "simdskia": {
@@ -671,43 +704,43 @@
       "name": "SimdSkia",
       "owner": "donet-org-cn",
       "repository": "https://github.com/donet-org-cn/SimdSkia",
-      "stars": 48,
+      "stars": 53,
       "forks": 6,
-      "issues": 4,
-      "pushedAt": "2026-11-29T20:41:03Z",
+      "issues": 5,
+      "pushedAt": "2026-12-11T01:25:51Z",
       "packages": [
         {
           "id": "SimdSkia.Avalonia.Desktop",
           "available": true,
-          "version": "0.1.13",
-          "downloads": 2005,
+          "version": "0.1.16",
+          "downloads": 2541,
           "url": "https://www.nuget.org/packages/SimdSkia.Avalonia.Desktop",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         },
         {
           "id": "SimdSkia",
           "available": true,
-          "version": "0.1.13",
-          "downloads": 2360,
+          "version": "0.1.16",
+          "downloads": 3329,
           "url": "https://www.nuget.org/packages/SimdSkia",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         },
         {
           "id": "SimdSkia.Avalonia.Gpu",
           "available": true,
-          "version": "0.1.13",
-          "downloads": 2015,
+          "version": "0.1.16",
+          "downloads": 2639,
           "url": "https://www.nuget.org/packages/SimdSkia.Avalonia.Gpu",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -824,7 +857,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "MIT"
     },
     "serein": {
@@ -835,13 +868,13 @@
       "stars": 5,
       "forks": 2,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:42:56Z",
+      "pushedAt": "2026-12-10T23:09:41Z",
       "packages": [
         {
           "id": "Serein.AspNetCore",
           "available": true,
           "version": "0.1.0-preview.1",
-          "downloads": 84,
+          "downloads": 93,
           "url": "https://www.nuget.org/packages/Serein.AspNetCore",
           "prerelease": true,
           "dependencies": [
@@ -856,17 +889,17 @@
               "framework": "net10.0"
             }
           ],
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependenciesAvailable": true
         },
         {
           "id": "Serein.Media",
           "available": true,
           "version": "0.1.0-preview.1",
-          "downloads": 98,
+          "downloads": 106,
           "url": "https://www.nuget.org/packages/Serein.Media",
           "prerelease": true,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         },
@@ -874,10 +907,10 @@
           "id": "Serein.Rtsp",
           "available": true,
           "version": "0.1.0-preview.1",
-          "downloads": 88,
+          "downloads": 99,
           "url": "https://www.nuget.org/packages/Serein.Rtsp",
           "prerelease": true,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         },
@@ -885,10 +918,10 @@
           "id": "Serein.Hosting",
           "available": true,
           "version": "0.1.0-preview.1",
-          "downloads": 86,
+          "downloads": 98,
           "url": "https://www.nuget.org/packages/Serein.Hosting",
           "prerelease": true,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         }
@@ -911,7 +944,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "MIT"
     },
     "simdpaddleocr": {
@@ -919,21 +952,21 @@
       "name": "SimdPaddleOCR",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/SimdPaddleOCR",
-      "stars": 579,
-      "forks": 80,
-      "issues": 9,
-      "pushedAt": "2026-11-28T11:57:31Z",
+      "stars": 621,
+      "forks": 86,
+      "issues": 2,
+      "pushedAt": "2026-12-11T01:20:58Z",
       "packages": [
         {
           "id": "Sdcb.SimdPaddleOCR",
           "available": true,
-          "version": "2.2.0",
-          "downloads": 8030,
+          "version": "3.0.0",
+          "downloads": 9714,
           "url": "https://www.nuget.org/packages/Sdcb.SimdPaddleOCR",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -946,7 +979,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "Apache-2.0"
     },
     "p2pvpn": {
@@ -957,7 +990,7 @@
       "stars": 2,
       "forks": 0,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:40:49Z",
+      "pushedAt": "2026-12-10T23:02:30Z",
       "packages": [],
       "stargazers": {
         "users": [
@@ -977,7 +1010,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": null
     },
     "protobus": {
@@ -988,7 +1021,7 @@
       "stars": 2,
       "forks": 0,
       "issues": 0,
-      "pushedAt": "2026-11-29T20:37:09Z",
+      "pushedAt": "2026-12-10T22:55:10Z",
       "packages": [],
       "stargazers": {
         "users": [],
@@ -999,7 +1032,7 @@
         "source": "snapshot"
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "MIT"
     },
     "paddlesharp": {
@@ -1007,46 +1040,30 @@
       "name": "PaddleSharp",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/PaddleSharp",
-      "stars": 1459,
-      "forks": 251,
+      "stars": 1461,
+      "forks": 250,
       "issues": 86,
-      "pushedAt": "2026-08-30T02:28:37Z",
+      "pushedAt": "2026-12-09T15:07:57Z",
       "packages": [
         {
           "id": "Sdcb.PaddleOCR",
           "available": true,
-          "version": "3.3.1",
-          "downloads": 368292,
+          "version": "3.3.2",
+          "downloads": 385938,
           "url": "https://www.nuget.org/packages/Sdcb.PaddleOCR",
           "prerelease": false,
-          "dependencies": [
-            {
-              "id": "OpenCvSharp4",
-              "range": "[4.11.0.20250507, )",
-              "framework": ".NETStandard2.0"
-            },
-            {
-              "id": "Sdcb.PaddleInference",
-              "range": "[3.3.1, )",
-              "framework": ".NETStandard2.0"
-            },
-            {
-              "id": "YamlDotNet",
-              "range": "[16.3.0, )",
-              "framework": ".NETStandard2.0"
-            }
-          ],
-          "updatedAt": "2026-11-30T05:38:59.569Z",
-          "dependenciesAvailable": true
+          "dependencies": [],
+          "updatedAt": "2026-12-11T04:26:24.620Z",
+          "dependenciesAvailable": false
         },
         {
           "id": "Sdcb.PaddleInference",
           "available": true,
           "version": "3.3.1",
-          "downloads": 291391,
+          "downloads": 305361,
           "url": "https://www.nuget.org/packages/Sdcb.PaddleInference",
           "prerelease": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         }
@@ -1061,7 +1078,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "Apache-2.0"
     },
     "chats": {
@@ -1069,7 +1086,7 @@
       "name": "Sdcb Chats",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/chats",
-      "stars": 624,
+      "stars": 625,
       "forks": 109,
       "issues": 15,
       "pushedAt": "2026-11-22T09:26:08Z",
@@ -1084,7 +1101,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "Apache-2.0"
     },
     "arithmetic": {
@@ -1092,7 +1109,7 @@
       "name": "Sdcb.Arithmetic",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/Arithmetic",
-      "stars": 197,
+      "stars": 198,
       "forks": 27,
       "issues": 0,
       "pushedAt": "2026-11-09T10:01:11Z",
@@ -1101,10 +1118,10 @@
           "id": "Sdcb.Arithmetic",
           "available": true,
           "version": "2.0.0",
-          "downloads": 700,
+          "downloads": 773,
           "url": "https://www.nuget.org/packages/Sdcb.Arithmetic",
           "prerelease": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependencies": [],
           "dependenciesAvailable": false
         }
@@ -1119,7 +1136,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "MIT"
     },
     "openvino.net": {
@@ -1127,7 +1144,7 @@
       "name": "OpenVINO.NET",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/OpenVINO.NET",
-      "stars": 460,
+      "stars": 461,
       "forks": 47,
       "issues": 5,
       "pushedAt": "2026-06-16T02:49:08Z",
@@ -1136,7 +1153,7 @@
           "id": "Sdcb.OpenVINO",
           "available": true,
           "version": "0.8.1",
-          "downloads": 35083,
+          "downloads": 35825,
           "url": "https://www.nuget.org/packages/Sdcb.OpenVINO",
           "prerelease": false,
           "dependencies": [
@@ -1156,7 +1173,7 @@
               "framework": ".NETFramework4.6.2"
             }
           ],
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependenciesAvailable": true
         }
       ],
@@ -1170,7 +1187,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "Apache-2.0"
     },
     "sdcb.ffmpeg": {
@@ -1187,7 +1204,7 @@
           "id": "Sdcb.FFmpeg",
           "available": true,
           "version": "7.0.0",
-          "downloads": 69152,
+          "downloads": 70136,
           "url": "https://www.nuget.org/packages/Sdcb.FFmpeg",
           "prerelease": false,
           "dependencies": [
@@ -1207,7 +1224,7 @@
               "framework": ".NETFramework4.8"
             }
           ],
-          "updatedAt": "2026-11-30T05:38:59.569Z",
+          "updatedAt": "2026-12-11T04:26:24.620Z",
           "dependenciesAvailable": true
         }
       ],
@@ -1221,7 +1238,7 @@
         "requiresAuthorization": true
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z",
+      "updatedAt": "2026-12-11T04:26:24.620Z",
       "license": "LGPL-3.0"
     },
     "simdcodecs": {
@@ -1229,8 +1246,8 @@
       "name": "SimdCodecs",
       "owner": "sdcb",
       "repository": "https://github.com/sdcb/SimdCodecs",
-      "stars": 153,
-      "forks": 17,
+      "stars": 158,
+      "forks": 21,
       "issues": 0,
       "pushedAt": "2026-11-29T14:45:39Z",
       "license": "MIT",
@@ -1239,12 +1256,12 @@
           "id": "Sdcb.SimdCodecs",
           "available": true,
           "version": "2.1.0",
-          "downloads": 4382,
+          "downloads": 7759,
           "url": "https://www.nuget.org/packages/Sdcb.SimdCodecs",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -1254,7 +1271,7 @@
         "page": 1
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z"
+      "updatedAt": "2026-12-11T04:26:24.620Z"
     },
     "simdface": {
       "slug": "simdface",
@@ -1271,12 +1288,12 @@
           "id": "SimdFace",
           "available": true,
           "version": "1.1.0",
-          "downloads": 200,
+          "downloads": 382,
           "url": "https://www.nuget.org/packages/SimdFace",
           "prerelease": false,
           "dependencies": [],
           "dependenciesAvailable": false,
-          "updatedAt": "2026-11-30T05:38:59.569Z"
+          "updatedAt": "2026-12-11T04:26:24.620Z"
         }
       ],
       "stargazers": {
@@ -1286,7 +1303,7 @@
         "page": 1
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T05:38:59.569Z"
+      "updatedAt": "2026-12-11T04:26:24.620Z"
     },
     "simdkafka": {
       "slug": "simdkafka",
@@ -1306,7 +1323,39 @@
         "page": 1
       },
       "source": "snapshot",
-      "updatedAt": "2026-11-30T07:20:42.295Z"
+      "updatedAt": "2026-12-11T04:26:24.620Z"
+    },
+    "dotnetdesk": {
+      "slug": "dotnetdesk",
+      "name": "DotNetDesk",
+      "owner": "donet-org-cn",
+      "repository": "https://github.com/donet-org-cn/DotNetDesk",
+      "stars": 6,
+      "forks": 2,
+      "issues": 0,
+      "pushedAt": "2026-12-04T10:52:22Z",
+      "license": "0BSD",
+      "packages": [
+        {
+          "id": "DotNetDesk.Core",
+          "version": "1.0.0",
+          "downloads": 0,
+          "available": true,
+          "url": "https://www.nuget.org/packages/DotNetDesk.Core",
+          "prerelease": false,
+          "dependencies": [],
+          "dependenciesAvailable": false,
+          "updatedAt": "2026-12-11T04:31:18.842Z"
+        }
+      ],
+      "stargazers": {
+        "users": [],
+        "available": false,
+        "hasMore": false,
+        "page": 1
+      },
+      "source": "snapshot",
+      "updatedAt": "2026-12-11T04:31:18.842Z"
     }
   },
   "members": [

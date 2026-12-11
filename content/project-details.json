@@ -1,6 +1,6 @@
 {
   "FunAsrNet": {
-    "overview": "FunAsrNet 1.0.1 已发布核心与 Vulkan 扩展 NuGet 包，将普通话识别、中文 VITS 合成、FSMN VAD 和电话音频处理集成到 .NET 10+。CPU 使用 SIMD，新增特征提取、FFT、RoPE、词表扫描、FP32 分块矩阵与 Q8 整数归约优化。Vulkan 扩展提供 FP32 矩阵管线、分组投影及长序列注意力。项目提供固定 BF16 / FP32 权重无损展开为 FP32 GGUF 的工具，以及 C#、CLI、HTTP / WebSocket 和浏览器示例。",
+    "overview": "FunAsrNet 1.0.2 将普通话识别、中文 VITS 合成、FSMN VAD 和电话音频处理集成到 .NET 10+。本版检查整份解码矩阵，仅对可精确还原的 FP32 权重使用紧凑存储，并在 CPU / Vulkan 计算前恢复原始位模式，降低原始权重推理耗时和缓存占用。发布报告包含转写、token 与张量一致性验证，以及固定硬件、相同权重的 C++ CPU 对照。项目还提供 CLI、HTTP / WebSocket 和浏览器示例。",
     "scenarios": [
       "为 .NET 应用探索普通话音频转写与语音播报",
       "研究浏览器麦克风、WebSocket 与 VAD 切句的组合",
@@ -12,19 +12,19 @@
       "可选 Vulkan 需要匹配版本的扩展包、系统 loader 和兼容驱动"
     ],
     "steps": [
-      "安装 FunAsrNet 1.0.1，按模型清单准备 ASR / VAD 或中文 TTS 权重和资产。",
+      "安装 FunAsrNet 1.0.2，按模型清单准备 ASR / VAD 或中文 TTS 权重与资产并校验 SHA-256。",
       "从 FunAsr.Transcribe 或 MandarinTts.Synthesize 示例开始，验证自己的音频。",
-      "需要 GPU 时安装 FunAsrNet.Vulkan 1.0.1，在首次推理前设置 FloatBackend 并管理后端生命周期。",
-      "需要 WebSocket 与浏览器演示时构建源码服务，按文档检查模型配置、队列与并发。"
+      "需要 GPU 时安装 FunAsrNet.Vulkan 1.0.2，在首次推理前设置 FloatBackend 并管理后端生命周期。",
+      "参考 1.0.2 精度与基准报告，分别评估原始权重、F16 / Q8、首次请求和并发负载。"
     ],
     "resources": [
       {
-        "title": "1.0.1 发布说明与性能验证",
-        "url": "https://github.com/donet-org-cn/FunAsrNet/releases/tag/v1.0.1"
+        "title": "1.0.2 发布说明、精度与性能验证",
+        "url": "https://github.com/donet-org-cn/FunAsrNet/releases/tag/v1.0.2"
       },
       {
         "title": "模型准备与校验清单",
-        "url": "https://github.com/donet-org-cn/FunAsrNet/blob/main/doc/models.md"
+        "url": "https://github.com/donet-org-cn/FunAsrNet/blob/v1.0.2/doc/models.md"
       }
     ]
   },
@@ -62,48 +62,64 @@
     ]
   },
   "PureDb": {
-    "overview": "PureDb 使用 C# 和 .NET 10 标准库实现嵌入式文件数据库，核心及可选 SQLite 文件兼容库无第三方 NuGet 或原生库依赖。当前 1.0.0-rc.1 提供 KV、SQL、JOIN、JSON、复合索引、外键、CTE、窗口函数、事务和 ADO.NET，重点优化大库主键范围、检查点内存回收、区间增删改与一致快照备份。支持范围和实际性能以仓库 SQL 清单及候选版报告为准。",
+    "overview": "PureDb 正式版 1.1.0 使用 C# 与 .NET 10 实现进程内 SQL / KV 数据库，支持 JSON、事务、ADO.NET、一致备份和 AES-256-GCM 文件加密。原生文件默认使用 .dbx，核心可导入和导出 SQLite 文件，可选兼容包提供独占锁下的原地读写。本版新增可独立安装的 EF Core 10、FreeSql 与 SqlSugar 包，提供实体建表、参数化查询、加密连接和连接复用示例。核心与 SQLite 文件兼容库无需原生 SQLite 运行库。",
     "scenarios": [
-      "为本地工具和桌面应用探索嵌入式持久化存储",
-      "使用 ADO.NET 或 SQL 查询结构化与 JSON 数据",
-      "研究纯托管数据库实现、事务及文件格式兼容"
+      "为本地工具与桌面应用提供嵌入式 SQL / KV 存储",
+      "通过 ADO.NET、EF Core 10、FreeSql 或 SqlSugar 访问数据",
+      "为本地敏感数据配置加密、备份及 SQLite 文件交换"
     ],
     "requirements": [
-      ".NET 10 开发环境",
-      "按 1.0.0-rc.1 候选版 SQL 清单核对语法、事务与并发边界",
-      "读取 SQLite 文件前先核对兼容清单并备份数据"
+      ".NET 10；按使用方式安装核心、SQLite 兼容或 ORM 包，版本统一为 1.1.0",
+      "检查 SQL、ORM 翻译、事务与并发支持清单，KV 与 SQL 使用独立文件",
+      "SQLite 原地读写需独占访问；从加密库导出的标准 SQLite 文件为明文"
     ],
     "steps": [
-      "安装 PureDb 1.0.0-rc.1，KV 与 SQL 使用独立数据文件。",
-      "从参数化查询、建表和事务示例开始，按需使用 C# 用户函数及备份 API。",
-      "SQLite 文件兼容包使用相同版本；结合 rc.1 报告评估实际数据规模、恢复和内存表现。"
-    ]
-  },
-  "SimdSkia": {
-    "overview": "SimdSkia 0.1.13 为 Avalonia 12.2.0 和 Fluent2 提供桌面支持，构建时按应用解析版本选择 12.1.x 或 12.2 渲染适配器及平台宿主。系统字体按码点选择候选面并按需加载，彩色 Emoji 支持 sbix、COLRv0/CPAL 和 CBDT/CBLC。CPU 复用符合条件的投影模糊结果及路径暂存区，Vulkan / Metal 增加径向、扫掠渐变和图像平铺，Direct2D 原生执行受支持的径向渐变。编解码依赖更新为 SimdCodecs 2.1.0。",
-    "scenarios": [
-      "在服务端或控制台用 SKCanvas 绘图并生成 PNG",
-      "为 Avalonia 桌面应用评估 CPU、Direct2D 与 Vulkan 后端",
-      "为 Avalonia Android 应用接入 CPU / SIMD 渲染，或将 PDF 页面转成图片"
-    ],
-    "requirements": [
-      ".NET 10，直接引用的 SimdSkia.* 包统一使用 0.1.13",
-      "Avalonia 包使用同一版本，按兼容文档选择桌面 12.1.x / 12.2 及 Android 版本",
-      "按实际字体格式、文字整形与设备驱动评估 Emoji、字体回退及 GPU 呈现"
-    ],
-    "steps": [
-      "安装 SimdSkia.Avalonia.Desktop 0.1.13 或所需绘图、Android、PDF 包。",
-      "配置 UseSimdSkiaDesktop() 或对应平台入口，构建时检查输出选择的适配器和宿主。",
-      "用实际页面验证 Fluent2、字体、彩色 Emoji、DPI 与渐变效果，macOS 需要时选择 UseCpu()。"
+      "安装 PureDb 1.1.0，从 new SqlDatabase(\"app\") 开始创建 app.dbx。",
+      "从参数化查询与事务示例验证数据，按需配置 DatabaseEncryption 与一致备份。",
+      "需要 ORM 时安装 PureDb.EntityFrameworkCore、PureDb.FreeSql 或 PureDb.SqlSugar 1.1.0，并按对应示例初始化实体表。",
+      "SQLite 文件交换使用核心导入 / 导出；需要原地访问时安装 PureDb.SqliteCompatibility 并核对独占锁和格式边界。"
     ],
     "resources": [
       {
-        "title": "0.1.13 发布说明与验证记录",
-        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.13"
+        "title": "1.1.0 更新记录",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/CHANGELOG.md"
+      },
+      {
+        "title": "EF Core、FreeSql 与 SqlSugar 接入指南",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/docs/ORM.md"
+      },
+      {
+        "title": "加密与备份",
+        "url": "https://github.com/donet-org-cn/PureDb/blob/main/docs/ENCRYPTION.md"
+      }
+    ]
+  },
+  "SimdSkia": {
+    "overview": "SimdSkia 0.1.16 提供无需 Google Skia 原生库的 C# 2D 绘制与 Avalonia 后端。新增 ManagedCanvas 租约，让可重新编译的自绘控件使用兼容画布并继承当前变换与裁剪；可选 Svg 包读取和光栅化静态 SVG，兼容层支持二维形状 Lottie 动画。SKCodec 增加 JPEG / WebP / GIF 缩放读取，符合条件的 JPEG 使用缩小 IDCT。Windows 改进 Direct2D 设备复用、帧调度与部分重复分配，编解码使用 SimdCodecs 2.1.0。",
+    "scenarios": [
+      "在控制台或服务端用 SKCanvas 绘图并输出图片",
+      "迁移 Avalonia 自绘控件，集成静态 SVG 与形状动画",
+      "按平台评估桌面 GPU、Android CPU / SIMD 与 PDF 光栅化"
+    ],
+    "requirements": [
+      ".NET 10，直接引用的 SimdSkia.* 包统一使用 0.1.16",
+      "Avalonia 包统一版本，可选 SimdSkia.Avalonia.Svg 使用 Avalonia 12.2+",
+      "按实际资源检查静态 SVG、Lottie 子集、字体整形与第三方控件兼容性"
+    ],
+    "steps": [
+      "安装 SimdSkia.Avalonia.Desktop 0.1.16 或所需绘图、Android、PDF 包。",
+      "自绘控件可加装 ManagedCanvas，启动时调用 UseSimdSkiaDesktop(o => o.UseManagedCanvasLease())，在 using 范围内使用画布租约。",
+      "需要静态 SVG 时选择 SvgDocumentImage.Load / Rasterize；形状动画使用 LottieShapeAnimation，并核对不支持特性。",
+      "验证实际页面的 DPI、字体、缩略图、动画与 GPU 行为；需要时通过 UseCpu() 选择 CPU。"
+    ],
+    "resources": [
+      {
+        "title": "0.1.16 发布说明与集成验证",
+        "url": "https://github.com/donet-org-cn/SimdSkia/releases/tag/v0.1.16"
       },
       {
         "title": "Avalonia 版本与宿主选择",
-        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.13/docs/AVALONIA-VERSION-COMPATIBILITY.md"
+        "url": "https://github.com/donet-org-cn/SimdSkia/blob/v0.1.16/docs/AVALONIA-VERSION-COMPATIBILITY.md"
       }
     ]
   },
@@ -180,36 +196,40 @@
     ]
   },
   "SimdPaddleOCR": {
-    "overview": "SimdPaddleOCR 2.2.0 提供纯 C# PP-OCRv6 检测、方向分类和识别，内嵌 SimdOnnx 源码引擎。small / medium 的检测框外扩系数默认调整到 1.6，tiny 保持 1.4。Metal 路径使用并行归约、批量命令提交和共享 arena，改善 2.1 的性能与峰值内存回退。新增可选 SpaceGapRatio 补空格与 MinSideLength 小图检测前放大。项目同时提供独立页面方向分类、SimdCodecs 解码示例和 BGR24 / RGB24 / BGRA32 / RGBA32 输入。",
+    "overview": "SimdPaddleOCR 3.0.0 从纯 C# PP-OCRv6 扩展到文档理解，加入 PP-DocLayoutV4 / V3 版面与阅读顺序、表格分类与 HTML 合并、UVDoc 展平和印章文字识别，同时新增 11 个 PP-OCRv5 语种及 CTC 字符过滤。内嵌 SimdOnnx 推理引擎，支持 CPU SIMD、Vulkan、Metal 与 WASM。新版 Docker 提供中英文工作台、批处理、Markdown / ZIP 导出及 /api/v1 文档解析接口。发布报告保留与 2.2 的逐行输出比对和各平台实测条件。",
     "scenarios": [
-      "在 .NET 应用中提取图片与文档文字",
-      "研究托管 ONNX 与 SIMD 推理实现",
-      "比较像素布局和图像解码库的集成"
+      "提取图片、多语种文档、票据与印章文字",
+      "按阅读顺序解析版面、表格并生成 Markdown 或 HTML",
+      "通过 Docker 工作台和 HTTP API 接入文档处理服务"
     ],
     "requirements": [
-      "按目标框架准备运行环境，GPU 使用 .NET 10 与兼容 Vulkan / Metal 驱动",
-      "核心包使用 2.2.0，tiny 用户同步选择 ChineseV6Tiny 1.0.1，按模型文档准备权重",
-      "升级时检查模型感知检测框默认值，并用业务语料评估可选补空格和放大参数"
+      "核心包支持 net10.0 / netstandard2.0；Native AOT 与 GPU 路径使用 .NET 10",
+      "按任务安装独立 OCR、版面、表格、展平或印章模型；tiny 模型包仍为 1.0.1",
+      "从 2.x Docker 升级前核对 API、健康检查、预加载和队列配置迁移表"
     ],
     "steps": [
-      "安装 Sdcb.SimdPaddleOCR 2.2.0 和匹配模型，tiny 模型包使用 1.0.1。",
-      "准备像素内存，识别期间保持源缓冲区有效，需要整页转正时先调用文档方向分类器。",
-      "按场景选择 SpaceGapRatio 和 MinSideLength，需保持旧检测框时显式设置 UnclipRatio = 1.4f。",
-      "按各平台报告核对吞吐、内存与精度，评估同一数据集和计分口径下的结果。"
+      "安装 Sdcb.SimdPaddleOCR 3.0.0 与所需模型，先用 PaddleOcrAll 验证自己的图像。",
+      "按场景组合方向校正、版面、表格、展平与印章 API，保持识别期间像素缓冲区有效。",
+      "需要服务时运行 sdcb/simdpaddleocr:3.0.0，使用 /api/v1/document，检查 /health/live 与 /health/ready。",
+      "用业务语料评估模型、字符过滤、CPU / GPU、预加载与并发队列，参考官方实测报告。"
     ],
     "resources": [
       {
-        "title": "2.2.0 更新与默认行为说明",
-        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v2.2.0"
+        "title": "3.0.0 发布说明与 2.x 升级说明",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/releases/tag/v3.0.0"
       },
       {
-        "title": "各平台性能、内存与计分口径",
-        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/v2.2.0/docs/perf.md"
+        "title": "文档理解与模型用法",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/main/docs/cn/document.md"
+      },
+      {
+        "title": "Docker 部署与 HTTP API",
+        "url": "https://github.com/sdcb/SimdPaddleOCR/blob/main/docs/cn/docker.md"
       }
     ]
   },
   "PaddleSharp": {
-    "overview": "PaddleSharp 将 Paddle Inference 及相关模型能力带入 .NET 应用。仓库提供 OCR、检测、方向分类、中文分词和模型转换等方向的文档与示例，应用需结合具体任务选择包、模型和平台运行时。",
+    "overview": "PaddleSharp 将 Paddle Inference 及相关模型带入 .NET。Sdcb.PaddleOCR 与 Models.Online 3.3.2 改进竖排文字裁剪、预测器复用，并为在线完整模型选择 PP-OCRv5 文本行方向分类器；ChineseServerV5 使用 PP-OCRv5 server 识别模型。Sdcb.PaddleInference 当前为 3.3.1，各包独立版本，应结合任务选择模型、原生平台运行包与 GPU 环境。",
     "scenarios": [
       "在 .NET 文档处理应用中接入 OCR 与表格识别",
       "评估 Paddle 模型在不同 CPU / GPU 环境中的运行方式",
@@ -220,8 +240,19 @@
       "使用 GPU 时核对 CUDA、驱动与包支持范围"
     ],
     "steps": [
-      "阅读任务文档并选择核心包、模型包与运行包。",
-      "从仓库的最小示例开始，验证自己的图像与运行环境。"
+      "安装 Sdcb.PaddleOCR 3.3.2，并选择对应模型和平台原生运行包；各包版本按 NuGet 与文档核对。",
+      "在线模型升级到 Models.Online 3.3.2；核对 PP-OCRv5 文本行方向模型与原生 Paddle Inference 的兼容性。",
+      "使用自己的横排、竖排和旋转图像验收，评估预测器复用后的吞吐与并发。"
+    ],
+    "resources": [
+      {
+        "title": "OCR 使用与文本行方向分类说明",
+        "url": "https://github.com/sdcb/PaddleSharp/blob/master/docs/ocr.md"
+      },
+      {
+        "title": "Sdcb.PaddleOCR 3.3.2",
+        "url": "https://www.nuget.org/packages/Sdcb.PaddleOCR/3.3.2"
+      }
     ]
   },
   "chats": {
@@ -397,6 +428,39 @@
       {
         "title": "配置、安全与访问地址",
         "url": "https://github.com/donet-org-cn/SimdKafka/blob/main/CONFIGURATION.md"
+      }
+    ]
+  },
+  "DotNetDesk": {
+    "overview": "DotNetDesk 提供 Avalonia / SimdSkia 桌面客户端、ASP.NET Core 浏览器网关、Windows / Linux X11 被控端与 C# RDP / VNC 协议库。可连接已有远程桌面服务，也可通过 Remote.Host 共享同一块已登录桌面。应用 1.1.1 在 Windows 锁屏时保持协助连接并暂停采集、输入、剪贴板与声音，解锁后恢复画面；自动切换到物理控制台的设置可跨重连和重启保存。DotNetDesk.Core 1.0.0 可单独集成到 .NET 应用。",
+    "scenarios": [
+      "从 Windows、Linux 或 macOS 桌面连接 RDP / VNC 服务",
+      "通过电脑或手机浏览器访问部署在可达目标网络中的 Web 网关",
+      "为已登录的 Windows 或 Linux X11 桌面提供同屏协助"
+    ],
+    "requirements": [
+      "源码开发使用 .NET 10 SDK；便携桌面包与 Web 包分别需要 .NET / ASP.NET Core 10 运行时",
+      "Linux 屏幕共享需要 X11，音频与共享盘按文档准备系统组件；桌面声音使用 SDL3",
+      "网络访问按网关指南配置 HTTPS、证书、目标清单与来源或令牌访问控制"
+    ],
+    "steps": [
+      "从 v1.1.1 发行页按用途下载客户端、Web 网关或被控端，解压完整归档后启动；自包含包已带运行时。",
+      "直接连接已有 RDP / VNC 服务，或在已登录且解锁的桌面运行 Remote.Host，开启协助并核对证书指纹。",
+      "浏览器部署使用 Remote.Web，按指南设置 HTTPS、允许目标与访问控制，再验证剪贴板、文件和音频。",
+      "需要嵌入协议库时安装 DotNetDesk.Core 1.0.0；锁屏恢复及物理控制台切换仍遵循 Windows 会话权限。"
+    ],
+    "resources": [
+      {
+        "title": "1.1.1 应用下载与修复说明",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/releases/tag/v1.1.1"
+      },
+      {
+        "title": "中文连接、协助与网关部署指南",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/blob/v1.1.1/README.md"
+      },
+      {
+        "title": "协议库 API 示例",
+        "url": "https://github.com/donet-org-cn/DotNetDesk/blob/main/src/Remote.Core/README.md"
       }
     ]
   }

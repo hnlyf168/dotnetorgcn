@@ -1,6 +1,6 @@
 {
   "owner": "hnlyf168",
-  "syncedAt": "2026-11-30",
+  "syncedAt": "2026-12-11",
   "projects": [
     {
       "name": "FunAsrNet",
@@ -8,22 +8,22 @@
       "category": "ai",
       "icon": "wave",
       "eyebrow": "让应用听懂世界",
-      "description": "纯 C# 普通话 ASR 与中文 TTS，1.0.1 已发布核心和 Vulkan NuGet 包，覆盖实时转写、175 位发音人与电话音频处理。",
+      "description": "纯 C# 普通话 ASR 与中文 TTS，1.0.2 优化原始权重推理与内存，支持 CPU SIMD、可选 Vulkan、175 位发音人与电话音频。",
       "tags": [
         "语音识别",
         "中文 TTS",
         "SIMD",
         "Vulkan"
       ],
-      "stars": 74,
+      "stars": 76,
       "fork": false,
       "features": [
-        "1.0.1 核心与 Vulkan NuGet 包，CPU SIMD / GPU 内核优化",
+        "1.0.2 无损权重紧凑存储，优化 CPU / Vulkan 推理与权重缓存",
         "普通话 ASR、VAD 切句、WebSocket 预览与中文 TTS",
-        "支持固定 BF16 / FP32 原始权重展开及电话音频处理"
+        "固定 F16 / Q8 与原始 FP32 权重，提供精度复核和同机基准"
       ],
       "note": "核心包要求 .NET 10+，模型、词典与音素资产按文档准备。运行范围为已验证的固定 Fun-ASR、FSMN VAD 与中文 VITS 模型。Vulkan 通过库 API 显式启用，并依赖兼容驱动，Web 示例默认 CPU。",
-      "command": "dotnet add package FunAsrNet --version 1.0.1",
+      "command": "dotnet add package FunAsrNet --version 1.0.2",
       "owner": "donet-org-cn",
       "repositoryId": 1414493628,
       "nugetPackages": [
@@ -48,7 +48,7 @@
         "Vulkan",
         "Metal"
       ],
-      "stars": 39,
+      "stars": 40,
       "fork": false,
       "features": [
         "0.11.6 推理与训练包，复用图片预处理和解码缓冲区",
@@ -106,24 +106,24 @@
       "category": "ai",
       "icon": "text",
       "eyebrow": "纯 C#，读懂图片中的文字",
-      "description": "纯 C# PP-OCRv6 检测与识别，2.2.0 调整模型感知检测框、修复 Metal 性能回退，新增文本补空格与小图放大选项。",
+      "description": "纯 C# OCR 与文档理解，3.0.0 新增版面分析、表格、文档展平与印章识别，扩展 11 个 PP-OCRv5 语种及全新 Web / API。",
       "tags": [
         "OCR",
-        "PP-OCRv6",
+        "文档理解",
         "SIMD"
       ],
       "features": [
-        "2.2.0 按模型设置检测框外扩，small / medium 默认 1.6，tiny 保持 1.4",
-        "Metal 批量提交与内存复用优化，提供 SpaceGapRatio / MinSideLength 可选项",
-        "源码内嵌 SimdOnnx、独立页面方向分类与多种像素内存输入"
+        "PP-OCRv6 与 11 个 PP-OCRv5 语种，支持字符白名单 / 黑名单",
+        "PP-DocLayoutV4 / V3、表格结构、UVDoc 展平与印章文字识别",
+        "CPU / Vulkan / Metal / WASM；新版 Docker 工作台与 /api/v1"
       ],
-      "note": "2.2.0 改变 small / medium 的 UnclipRatio 默认值，可显式设为 1.4 保持旧框范围。SpaceGapRatio 与 MinSideLength 默认关闭。tiny 模型包更新为 1.0.1，修正 U+3000 字典条目。GPU 需要 .NET 10 与兼容驱动，像素缓冲区按 API 管理。",
-      "stars": 579,
+      "note": "核心包支持 net10.0 / netstandard2.0，GPU 需要 .NET 10 和兼容驱动。文档与语种模型独立安装，模型包版本不与核心包一致。Docker 3.0 已删除旧 /api/ocr*、/api/document 与 /health，升级请核对 /api/v1、健康检查及配置迁移说明。",
+      "stars": 621,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdPaddleOCR"
       ],
-      "command": "dotnet add package Sdcb.SimdPaddleOCR --version 2.2.0",
+      "command": "dotnet add package Sdcb.SimdPaddleOCR --version 3.0.0",
       "maintainer": "sdcb",
       "featured": true,
       "spotlightKind": "ocr"
@@ -134,26 +134,29 @@
       "category": "infra",
       "icon": "database",
       "eyebrow": "数据，回归纯粹",
-      "description": "纯 .NET 10 嵌入式数据库，1.0.0-rc.1 覆盖 KV、SQL、JSON、ADO.NET、事务、快照备份与大库范围读写。",
+      "description": "纯 .NET 10 嵌入式数据库，正式版 1.1.0 提供 SQL / KV、JSON、事务、文件加密与可选 EF Core、FreeSql、SqlSugar 接入。",
       "tags": [
         "数据库",
         "SQL",
-        "ADO.NET"
+        "ORM"
       ],
-      "stars": 16,
+      "stars": 17,
       "fork": false,
       "features": [
-        "KV / SQL、复合索引、CTE、窗口函数与 C# 用户函数",
-        "事务、保存点、多线程写入与一致快照备份",
-        "rc.1 优化大库范围读写、检查点与可选 SQLite 文件兼容"
+        "SQL / KV、JSON、ADO.NET、事务与一致备份",
+        "原生 .dbx 文件与 AES-256-GCM 加密，支持 SQLite 导入 / 导出",
+        "1.1.0 独立提供 EF Core 10、FreeSql 与 SqlSugar 集成包"
       ],
-      "note": "当前为 1.0.0-rc.1 候选版，SQL 与 SQLite 文件兼容均有明确边界，不支持完整 SQLite SQL 或 WAL 文件协议；性能、内存与生产适用性需按实际负载评估。",
-      "command": "dotnet add package PureDb --version 1.0.0-rc.1",
+      "note": "核心与 SQLite 文件兼容包使用 .NET 10；ORM 包按需安装并引入对应框架。原生库默认 .dbx，KV 与 SQL 使用独立文件。原地访问 SQLite 需兼容包并独占锁定；SQL、ORM 翻译与 SQLite 文件格式支持范围以文档为准。",
+      "command": "dotnet add package PureDb --version 1.1.0",
       "owner": "donet-org-cn",
       "repositoryId": 1431901367,
       "nugetPackages": [
         "PureDb",
-        "PureDb.SqliteCompatibility"
+        "PureDb.SqliteCompatibility",
+        "PureDb.EntityFrameworkCore",
+        "PureDb.FreeSql",
+        "PureDb.SqlSugar"
       ],
       "communityData": true,
       "maintainer": "hnlyf168",
@@ -166,21 +169,21 @@
       "category": "infra",
       "icon": "layers",
       "eyebrow": "描绘下一帧",
-      "description": "C# 2D 渲染引擎，0.1.13 支持 Avalonia 12.2 与 Fluent2，新增彩色 Emoji、按码点字体回退及 GPU 渐变和平铺能力。",
+      "description": "C# 2D 渲染引擎，0.1.16 新增 Avalonia 托管画布、静态 SVG 与二维形状 Lottie，改进缩略图解码和 Windows 绘制。",
       "tags": [
         "2D 渲染",
         "Avalonia",
         "SIMD"
       ],
-      "stars": 48,
+      "stars": 53,
       "fork": false,
       "features": [
-        "0.1.13 按应用版本选择 Avalonia 12.1.x / 12.2 适配器与宿主",
-        "彩色 Emoji、按码点字体回退，优化 CPU 阴影缓存与路径分配",
-        "Vulkan / Metal 渐变和平铺，编解码升级至 SimdCodecs 2.1.0"
+        "0.1.16 托管画布租约，复用 Avalonia 自绘控件的变换与裁剪",
+        "可选静态 SVG 文档渲染与二维形状 Lottie 动画",
+        "缩略图按比例解码、Windows 设备复用与帧调度优化"
       ],
-      "note": "使用 .NET 10，直接引用的 SimdSkia.* 与 Avalonia 包分别统一版本，字体覆盖取决于格式和整形能力。macOS Metal 缩放后的帧尺寸 / DPI 问题仍有验证记录，可通过 UseCpu() 选择 CPU，发布矩阵使用显式 CPU 路径。",
-      "command": "dotnet add package SimdSkia.Avalonia.Desktop --version 0.1.13",
+      "note": "使用 .NET 10，直接引用的 SimdSkia.* 包统一为 0.1.16。SVG 包面向 Avalonia 12.2+；Lottie 支持二维形状子集，不支持图片 / 文字图层、蒙版、表达式等。第三方控件的二进制 Skia 接口、字体与平台 GPU 行为需按兼容文档评估。",
+      "command": "dotnet add package SimdSkia.Avalonia.Desktop --version 0.1.16",
       "owner": "donet-org-cn",
       "repositoryId": 1428164442,
       "nugetPackages": [
@@ -212,7 +215,7 @@
         "IsStreaming 检查实际内存行为，提供按格式的缓冲回退与 WASM 字节重排优化"
       ],
       "note": "流式能力取决于格式变体和选项，使用 IsStreaming 检查，调用方需按行带处理以获得内存收益。PNG 动画会话需显式设置 PngWriteOptions.Animation = true。HEIF 为单独注册的扩展，按文档核对格式支持与 HEVC 许可要求。",
-      "stars": 153,
+      "stars": 158,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdCodecs"
@@ -308,6 +311,34 @@
       "maintainer": "hnlyf168"
     },
     {
+      "name": "DotNetDesk",
+      "title": "DotNetDesk",
+      "owner": "donet-org-cn",
+      "repositoryId": 1482940561,
+      "category": "connect",
+      "icon": "terminal",
+      "eyebrow": "连接屏幕，也连接协作",
+      "description": "跨平台 .NET RDP / VNC 客户端、Web 网关与屏幕协助，1.1.1 改进 Windows 锁屏恢复及控制台切换设置保存。",
+      "tags": [
+        "远程桌面",
+        "RDP / VNC",
+        "Avalonia"
+      ],
+      "stars": 6,
+      "fork": false,
+      "features": [
+        "Avalonia + SimdSkia 桌面端，ASP.NET Core 浏览器网关",
+        "Windows / Linux X11 屏幕协助，支持剪贴板、文件与声音通道",
+        "1.1.1 保持锁屏期间连接，解锁后恢复协助并保存自动切换设置"
+      ],
+      "note": "应用最新发行版为 1.1.1，DotNetDesk.Core NuGet 协议库为 1.0.0。便携客户端需要 .NET 10，Web 网关需要 ASP.NET Core 10。Linux 被控端限 X11；RD Gateway、UDP 图形、AVC 与 RealVNC 云中继尚未实现。",
+      "nugetPackages": [
+        "DotNetDesk.Core"
+      ],
+      "command": "dotnet add package DotNetDesk.Core --version 1.0.0",
+      "maintainer": "hnlyf168"
+    },
+    {
       "name": "p2pvpn",
       "title": "P2P VPN",
       "category": "connect",
@@ -369,25 +400,25 @@
       "category": "ai",
       "icon": "scan",
       "eyebrow": "让 .NET 接入 Paddle 生态",
-      "description": "Paddle Inference 的 .NET/C# 绑定，提供多语言 OCR、表格识别、图像方向检测和受支持的目标检测模型。",
+      "description": "Paddle Inference 的 .NET/C# 绑定，OCR 3.3.2 改进竖排文字裁剪、PP-OCRv5 文本行方向分类与预测器复用。",
       "tags": [
         "PaddleOCR",
         "原生推理绑定",
         "C#"
       ],
       "features": [
-        "Paddle Inference C API 的 .NET 绑定",
-        "OCR、表格识别与受支持检测模型",
-        "多平台 CPU / GPU 原生运行包"
+        "Sdcb.PaddleOCR 3.3.2 改进竖排文字裁剪与预测器复用",
+        "在线完整模型使用 PP-OCRv5 文本行方向分类器",
+        "多语言 OCR、表格及检测模型，搭配平台 CPU / GPU 原生运行包"
       ],
       "note": "该项目是原生 Paddle Inference 的绑定，需要匹配平台、架构及 CPU/GPU 的运行包，并非无原生依赖的纯 C# 推理引擎。",
-      "stars": 1459,
+      "stars": 1461,
       "fork": false,
       "nugetPackages": [
         "Sdcb.PaddleOCR",
         "Sdcb.PaddleInference"
       ],
-      "command": "dotnet add package Sdcb.PaddleOCR",
+      "command": "dotnet add package Sdcb.PaddleOCR --version 3.3.2",
       "maintainer": "sdcb"
     },
     {
@@ -410,7 +441,7 @@
         "WebP 支持、SimdCodecs 2.0 图像解析与 Request Trace"
       ],
       "note": "模型能力、费用和可用性取决于接入的服务商及配置。代码执行等可选工具需要按文档部署相应运行环境。",
-      "stars": 624,
+      "stars": 625,
       "fork": false,
       "nugetPackages": [],
       "command": "git clone https://github.com/sdcb/chats.git",
@@ -436,7 +467,7 @@
         "OpenCvSharp 扩展及 PaddleOCR 组件"
       ],
       "note": "需要与版本、平台和架构匹配的 OpenVINO 原生运行包。支持设备与模型能力以 OpenVINO 和仓库文档为准。",
-      "stars": 460,
+      "stars": 461,
       "fork": false,
       "nugetPackages": [
         "Sdcb.OpenVINO"
@@ -492,7 +523,7 @@
         "泛型数学、RoundingMode 与数值类型间转换"
       ],
       "note": "2.0.0 将 Real 更名为 BigFloat、RealRounding 更名为 RoundingMode。Float128 提供正确舍入语义，DoubleDouble / QuadDouble 提供约 106 / 212 位快速运算，需按各类型精度与误差边界选择。",
-      "stars": 197,
+      "stars": 198,
       "fork": false,
       "nugetPackages": [
         "Sdcb.Arithmetic"
