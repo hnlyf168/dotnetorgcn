@@ -29,7 +29,7 @@
     ]
   },
   "SimdYolo": {
-    "overview": "SimdYolo 0.11.6 提供纯 C# YOLO 推理与检测头微调，覆盖受支持模型的检测、分割与姿态任务。完整图片路径复用预处理和解码缓冲区，CPU 对大张量拼接和逐元素运算分块执行，空闲线程使用事件等待。PT 分割 / 姿态头直接收集入选锚点，Vulkan 按实际布局打包 Winograd 权重并复用工作区，TopK 保持浮点分数与同分顺序。版本同时包含 0.11.5 的 ARM64 NEON、硬件 INT8 点积、Android Vulkan 加载和 PlateNet 字符权重 ONNX 导出能力。",
+    "overview": "SimdYolo 0.11.7 提供纯 C# YOLO 推理与检测头微调，覆盖受支持模型的检测、分割和姿态任务。PT 分割 / 姿态模型调用 YoloDetector.Detect 时仅运行框和类别分支，Vulkan 可按本次输出模式切换命令重放路径，支持同一会话交替调用 Detect、Predict 和 PredictRaw。图像预处理复用 RGB24 / BGR24 水平采样表，AVX2 加速双线性插值；CPU 减少通道复制并及时回收临时缓冲区。分割解码局部投影原型，YOLO26 融合放大与残差相加，Vulkan 按类别分组并行解码。发行说明同时保留输出一致性检查及包含性能回退的同机报告。",
     "scenarios": [
       "在 .NET 图像应用中探索目标检测、分割与姿态估计",
       "研究不依赖 Python 推理运行时的模型加载与执行",
@@ -41,23 +41,23 @@
       "Vulkan / Metal 需要对应平台驱动，按模型与后端核对验证范围"
     ],
     "steps": [
-      "安装 SimdYolo 0.11.6，按模型清单准备受支持权重和 RGB24 / BGR24 输入。",
-      "通过 YoloDetector.Predict 运行完整图片推理，复用检测器及会话缓冲区。",
-      "微调使用 SimdYolo.Training 0.11.6，准备检测数据、验证集与训练配置。",
-      "依据硬件与文档选择 CPU / Vulkan / Metal，以及可选 AVX-512、INT8 和 GPU TopK 路径。"
+      "安装 SimdYolo 0.11.7，按模型清单准备受支持权重和 RGB24 / BGR24 输入。",
+      "仅需检测框时使用 YoloDetector.Detect；需要掩码或关键点时使用 Predict，并复用检测器及会话。",
+      "微调使用 SimdYolo.Training 0.11.7，准备检测数据、验证集与训练配置。",
+      "依据平台文档选择 CPU / Vulkan / Metal，结合 0.11.7 报告验证实际模型、接口及混合调用路径。"
     ],
     "resources": [
       {
-        "title": "0.11.6 发布说明与安装",
-        "url": "https://github.com/donet-org-cn/SimdYolo/releases/tag/v0.11.6"
+        "title": "0.11.7 发布说明与安装",
+        "url": "https://github.com/donet-org-cn/SimdYolo/releases/tag/v0.11.7"
       },
       {
-        "title": "完整图片与前向推理对照报告",
-        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.6/artifacts/inference-forward-performance-2026-11-18.md"
+        "title": "完整图片性能与输出对照报告",
+        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.7/artifacts/inference-performance-2026-12-11.md"
       },
       {
-        "title": "ARM64、INT8 与车牌模型支持",
-        "url": "https://github.com/donet-org-cn/SimdYolo/blob/main/docs/releases/v0.11.5.md"
+        "title": "推理 API、模型与兼容范围",
+        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.7/docs/inference.md"
       }
     ]
   },

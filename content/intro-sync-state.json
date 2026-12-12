@@ -47,8 +47,17 @@
     },
     "1418580617": {
       "name": "SimdYolo",
-      "fingerprint": "05a1e685056a3f452c771ef1b520bfbb173a0017c87778cfed5fb2f937186ba6",
-      "seededAt": "2026-12-11T05:07:53.696Z"
+      "fingerprint": "31f6745b02f30af7e305ef85d37cd2ebbed017ce434cd87eca693d42d9b81064",
+      "reviewedAt": "2026-12-12T01:01:20.679Z",
+      "reviewedBy": "scheduled-maintenance",
+      "changed": true,
+      "reason": "Verified SimdYolo and SimdYolo.Training 0.11.7; updated bilingual API paths, performance scope and installation.",
+      "citations": [
+        {
+          "url": "https://github.com/donet-org-cn/SimdYolo/releases/tag/v0.11.7",
+          "quote": "- **只取检测框**　受支持的 PT 分割和姿态模型在 `YoloDetector.Detect` 中只运行框和类别分支。Vulkan 根据本次调用选择对应的命令重放路径，支持同一会话交替调用 `Detect`、`Predict` 和 `PredictRaw`。"
+        }
+      ]
     },
     "1424030465": {
       "name": "yunsevo",

@@ -44,7 +44,7 @@
   },
   "SimdYolo": {
     "eyebrow": "Give your code a new perspective",
-    "description": "Pure C# YOLO detection, segmentation and pose. Version 0.11.6 improves image inference, CPU waiting and Vulkan buffers, with ARM64 NEON and plate-model export.",
+    "description": "Pure C# YOLO detection, segmentation and pose. Version 0.11.7 improves box-only detection, image preprocessing and CPU / Vulkan inference, with reports by model and API.",
     "tags": [
       "Computer vision",
       "YOLO",
@@ -52,12 +52,12 @@
       "Metal"
     ],
     "features": [
-      "0.11.6 inference and training packages with reusable preprocessing and decoding buffers",
-      "ARM64 NEON, hardware INT8 dot products and plate-recognition ONNX export",
-      "Reused Vulkan Winograd workspaces, stable TopK ties and segmentation / pose improvements"
+      "0.11.7 inference and training packages; Detect runs only box and class branches for supported PT segmentation / pose models",
+      "Cached RGB24 / BGR24 sampling tables, AVX2 bilinear interpolation and temporary CPU tensor reclamation",
+      "Local segmentation-prototype projection, YOLO26 fusion and parallel Vulkan detection-head decoding"
     ],
-    "note": "Targets .NET 10 with default FP32. Enable AVX-512 and generic GPU TopK explicitly as documented. Training fine-tunes detection heads over a frozen backbone / FPN. Reports record latency, CPU time and memory by model, including increases in some P95 and working-set measurements.",
-    "overview": "SimdYolo 0.11.6 provides C# YOLO inference and detection-head fine-tuning for supported detection, segmentation and pose models. Image inference reuses preprocessing and decoding buffers. CPU execution partitions large concatenations and elementwise operations, and parks idle workers on events. PT segmentation / pose heads gather selected anchors directly. Vulkan packs Winograd weights for actual kernel layouts, reuses workspaces and preserves floating scores and tie order in TopK. The release also includes 0.11.5 ARM64 NEON, hardware INT8 dot products, Android Vulkan loading and PlateNet weight export to ONNX.",
+    "note": "Targets .NET 10 with default FP32. Training fine-tunes detection heads over a frozen backbone / FPN. The 0.11.7 report compares NuGet 0.11.6 against a source Release build on the same machine: median latency falls in 15 of 16 configurations, while YOLOv8n PT Vulkan PredictRaw median and P95 increase. Evaluate your hardware, model and API path.",
+    "overview": "SimdYolo 0.11.7 provides C# YOLO inference and detection-head fine-tuning for supported detection, segmentation and pose models. YoloDetector.Detect runs only box and class branches for supported PT segmentation / pose models. Vulkan replay follows the requested output mode, allowing a session to alternate Detect, Predict and PredictRaw. Image preprocessing caches RGB24 / BGR24 horizontal sampling tables and uses AVX2 bilinear interpolation. CPU execution removes channel copies and promptly reclaims temporary buffers. Segmentation decoding projects the required prototype region, YOLO26 fuses upsampling and residual addition, and Vulkan decodes scores in parallel class groups. Release notes retain output-consistency checks and same-machine measurements, including regressions.",
     "scenarios": [
       "Explore detection, segmentation, and pose in .NET image applications",
       "Study model loading and execution without a Python inference runtime",
@@ -69,23 +69,23 @@
       "Platform drivers for Vulkan / Metal and validation appropriate to your model and backend"
     ],
     "steps": [
-      "Install SimdYolo 0.11.6 with supported weights and RGB24 / BGR24 inputs.",
-      "Use YoloDetector.Predict for full-image inference and reuse detectors and session buffers.",
-      "Install SimdYolo.Training 0.11.6 and prepare detection labels, validation data and configuration.",
-      "Select CPU / Vulkan / Metal and optional AVX-512, INT8 and GPU TopK paths using the hardware-specific documentation."
+      "Install SimdYolo 0.11.7 with supported weights and RGB24 / BGR24 inputs.",
+      "Use YoloDetector.Detect for boxes only, or Predict for masks and keypoints, reusing detectors and sessions.",
+      "Install SimdYolo.Training 0.11.7 and prepare detection labels, validation data and configuration.",
+      "Choose CPU / Vulkan / Metal using platform documentation, then validate your models, APIs and mixed output modes against the 0.11.7 report."
     ],
     "resources": [
       {
-        "title": "Version 0.11.6 release notes and installation",
-        "url": "https://github.com/donet-org-cn/SimdYolo/releases/tag/v0.11.6"
+        "title": "Version 0.11.7 release notes and installation",
+        "url": "https://github.com/donet-org-cn/SimdYolo/releases/tag/v0.11.7"
       },
       {
-        "title": "Image and forward-inference performance report",
-        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.6/artifacts/inference-forward-performance-2026-11-18.md"
+        "title": "Full-image performance and output comparison",
+        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.7/artifacts/inference-performance-2026-12-11.md"
       },
       {
-        "title": "ARM64, INT8 and plate-model support",
-        "url": "https://github.com/donet-org-cn/SimdYolo/blob/main/docs/releases/v0.11.5.md"
+        "title": "Inference APIs, models and compatibility",
+        "url": "https://github.com/donet-org-cn/SimdYolo/blob/v0.11.7/docs/inference.md"
       }
     ]
   },

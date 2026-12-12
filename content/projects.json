@@ -1,6 +1,6 @@
 {
   "owner": "hnlyf168",
-  "syncedAt": "2026-12-11",
+  "syncedAt": "2026-12-12",
   "projects": [
     {
       "name": "FunAsrNet",
@@ -15,7 +15,7 @@
         "SIMD",
         "Vulkan"
       ],
-      "stars": 76,
+      "stars": 77,
       "fork": false,
       "features": [
         "1.0.2 无损权重紧凑存储，优化 CPU / Vulkan 推理与权重缓存",
@@ -41,7 +41,7 @@
       "category": "ai",
       "icon": "scan",
       "eyebrow": "让代码看见更多",
-      "description": "纯 C# YOLO 检测、分割与姿态估计，0.11.6 优化完整图片推理、CPU 线程等待及 Vulkan 缓冲区，支持 ARM64 NEON 与车牌模型导出。",
+      "description": "纯 C# YOLO 检测、分割与姿态估计，0.11.7 优化只取框、图像预处理及 CPU / Vulkan 推理，提供按模型和接口划分的实测报告。",
       "tags": [
         "计算机视觉",
         "YOLO",
@@ -51,12 +51,12 @@
       "stars": 40,
       "fork": false,
       "features": [
-        "0.11.6 推理与训练包，复用图片预处理和解码缓冲区",
-        "ARM64 NEON、硬件 INT8 点积与车牌识别模型 ONNX 导出",
-        "Vulkan Winograd 工作区复用、稳定同分 TopK 与分割 / 姿态优化"
+        "0.11.7 推理与训练包；受支持 PT 分割 / 姿态模型的 Detect 仅运行框和类别分支",
+        "RGB24 / BGR24 采样表复用、AVX2 双线性插值与 CPU 临时张量回收",
+        "分割原型局部投影、YOLO26 算子融合与 Vulkan 检测头并行解码"
       ],
-      "note": "目标框架为 .NET 10，默认 FP32，AVX-512 和通用 GPU TopK 按文档显式启用。训练为冻结骨干 / FPN 的检测头微调。发布报告记录不同模型的延迟、CPU 时间和内存表现，部分 P95 与工作集仍有上升。",
-      "command": "dotnet add package SimdYolo --version 0.11.6",
+      "note": "目标框架为 .NET 10，默认 FP32，训练为冻结骨干 / FPN 的检测头微调。0.11.7 报告对照同机 NuGet 0.11.6 与本版源码 Release 构建：16 组中有 15 组中位耗时下降，YOLOv8n PT Vulkan PredictRaw 的中位耗时与 P95 上升。性能须按硬件、模型和 API 路径评估。",
+      "command": "dotnet add package SimdYolo --version 0.11.7",
       "owner": "donet-org-cn",
       "repositoryId": 1418580617,
       "nugetPackages": [
@@ -118,7 +118,7 @@
         "CPU / Vulkan / Metal / WASM；新版 Docker 工作台与 /api/v1"
       ],
       "note": "核心包支持 net10.0 / netstandard2.0，GPU 需要 .NET 10 和兼容驱动。文档与语种模型独立安装，模型包版本不与核心包一致。Docker 3.0 已删除旧 /api/ocr*、/api/document 与 /health，升级请核对 /api/v1、健康检查及配置迁移说明。",
-      "stars": 621,
+      "stars": 629,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdPaddleOCR"
@@ -215,7 +215,7 @@
         "IsStreaming 检查实际内存行为，提供按格式的缓冲回退与 WASM 字节重排优化"
       ],
       "note": "流式能力取决于格式变体和选项，使用 IsStreaming 检查，调用方需按行带处理以获得内存收益。PNG 动画会话需显式设置 PngWriteOptions.Animation = true。HEIF 为单独注册的扩展，按文档核对格式支持与 HEVC 许可要求。",
-      "stars": 158,
+      "stars": 162,
       "fork": false,
       "nugetPackages": [
         "Sdcb.SimdCodecs"
@@ -472,7 +472,7 @@
       "nugetPackages": [
         "Sdcb.OpenVINO"
       ],
-      "command": "dotnet add package Sdcb.OpenVINO",
+      "command": "dotnet add package Sdcb.OpenVINO --version 0.8.1",
       "maintainer": "sdcb"
     },
     {
@@ -500,7 +500,7 @@
       "nugetPackages": [
         "Sdcb.FFmpeg"
       ],
-      "command": "dotnet add package Sdcb.FFmpeg",
+      "command": "dotnet add package Sdcb.FFmpeg --version 7.0.0",
       "maintainer": "sdcb"
     },
     {
